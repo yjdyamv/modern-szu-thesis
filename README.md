@@ -48,7 +48,7 @@
 ## 模板文件说明
 
 - `bachelor-thesis.typ`文件是本科生模板
-- `master-thesis.typ`文件是研究生模板(通过选择`doctype`是`master`还是`doctor`,来选择硕士和博士模板)
+- `graduate-thesis.typ`文件是研究生模板（通过选择 `doctype` 是 `master` 还是 `doctor` 来选择硕士和博士模板）
 - `ref.bib`文件是参考文献放置处
 - `images`里有示例图片
 

@@ -7,7 +7,7 @@
 #import "../utils/text-config.typ": *
 
 // 研究生中文摘要页
-#let master-abstract(
+#let graduate-abstract(
   // documentclass 传入的参数
   doctype: "master",
   degree: "academic",

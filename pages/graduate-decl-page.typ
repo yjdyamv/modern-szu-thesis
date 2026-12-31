@@ -3,7 +3,7 @@
 #import "../utils/custom-cuti.typ": *
 
 // 研究生声明页
-#let master-decl-page(
+#let graduate-decl-page(
   anonymous: false,
   twoside: false,
   fonts: (:),

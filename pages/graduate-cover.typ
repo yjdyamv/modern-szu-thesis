@@ -6,7 +6,7 @@
 #import "../utils/style.typ": 字体, 字号
 
 // 硕士研究生封面（内封）
-#let master-cover(
+#let graduate-cover(
   // documentclass 传入的参数
   doctype: "master",
   degree: "academic",
