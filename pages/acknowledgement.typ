@@ -2,6 +2,7 @@
 #import "../utils/custom-cuti.typ": *
 #import "../utils/invisible-heading.typ": invisible-heading
 #import "../utils/style.typ": 字体, 字号
+#import "../utils/text-config.typ": master-heading-above, master-heading-below
 
 #let acknowledgement(
   // documentclass 传入参数
@@ -15,7 +16,7 @@
 ) = {
   show: show-cn-fakebold
   let title = if title == auto {
-    if doctype == "bachelor" { "致谢" } else { "致　谢" }
+    if doctype == "bachelor" { "致谢" } else { "致 谢" }
   } else {
     title
   }
@@ -34,8 +35,24 @@
       ]
       body
     } else {
-      heading(level: 1, numbering: none, outlined: outlined, title)
-      text()[#body]
+      let short-title = title.replace("　", "").replace(" ", "")
+      [
+        #show heading: it => {}
+        #invisible-heading(level: 1, outlined: outlined, short-title)
+        #v(master-heading-above.at(0))
+        #block(
+          width: 100%,
+          above: 0pt,
+          below: 28.5pt,
+          align(center, text(
+            font: 字体.黑体_中文数字,
+            size: 字号.三号,
+            weight: "bold",
+            title,
+          )),
+        )
+      ]
+      body
     }
   }
 }

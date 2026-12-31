@@ -2,6 +2,7 @@
 #import "../utils/style.typ": 字体, 字号
 #import "../utils/double-underline.typ": double-underline
 #import "../utils/custom-tablex.typ": colspanx, gridx
+#import "../utils/custom-cuti.typ": *
 #import "../utils/invisible-heading.typ": invisible-heading
 #import "../utils/text-config.typ": *
 
@@ -51,55 +52,51 @@
   if type(info.title-en) == str {
     info.title-en = info.title-en.split("\n")
   }
+  let latin-font = fonts.宋体
 
   // 3.  正式渲染
   pagebreak(weak: true, to: if twoside { "odd" })
 
   [
-    #set page(header: context {
-      set par(leading: 0pt, spacing: 0pt)
-      set text(
-        font: (name: "Times New Roman", covers: "latin-in-cjk"),
-        size: 字号.五号,
-      )
-      align(center, info.title-en.sum())
-      v(4pt)
-      line(length: 100%, stroke: 2pt)
-      v(3pt)
-      line(length: 100%)
-    })
-
+    #set page(
+      header: context master-page-header(info.title-en.sum()),
+      header-ascent: 18pt,
+    )
 
     // 标记一个不可见的标题用于目录生成
     #invisible-heading(level: 1, outlined: outlined, outline-title)
 
-    //#linebreak()
     #v(title-above-space)
 
-    #align(center, text(
-      font: fonts.黑体,
-      size: 字号.三号,
-      weight: "bold",
-      "ABSTRACT",
-    ))
-
-    //#v(-5pt)
-
-    #set text(..master-text-set)
-    #set par(leading: leading, spacing: spacing, justify: true)
-    #show par: set block(spacing: spacing)
-    #v(title-down-space)
+    #block(
+      width: 100%,
+      above: 0pt,
+      below: title-down-space + 14.1pt,
+      align(center, fakebold(text(
+        font: fonts.黑体,
+        size: 字号.三号,
+        "ABSTRACT",
+      ))),
+    )
 
     #[
-      #set par(first-line-indent: (amount: 2em, all: true))
-
+      #set text(font: latin-font, size: 字号.小四)
+      #set par(
+        first-line-indent: (amount: 2em, all: true),
+        spacing: spacing,
+        leading: leading,
+        justify: true,
+      )
       #body
-
     ]
 
-    #linebreak()
+    #v(23pt)
 
-    #text(font: 字体.楷体)[*Key words*:]
-    #(("",) + keywords.intersperse(", ")).sum()
+    #text(font: latin-font, size: 字号.小四, weight: "bold")[Key words]#text(
+      font: latin-font,
+      size: 字号.小四,
+      weight: "regular",
+      ": " + (("",) + keywords.intersperse(", ")).sum(),
+    )
   ]
 }

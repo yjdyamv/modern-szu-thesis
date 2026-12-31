@@ -75,9 +75,9 @@
   // 1.1 字体与字号
   heading-font = if heading-font == auto {
     if doctype == "bachelor" {
-      (字体.黑体, 字体.黑体, 字体.黑体, 字体.黑体)
+      (字体.黑体TimesNewRoman, 字体.黑体TimesNewRoman, 字体.黑体TimesNewRoman, 字体.黑体TimesNewRoman)
     } else if doctype == "master" or doctype == "doctor" {
-      (字体.黑体, 字体.黑体, 字体.宋体, 字体.宋体)
+      (字体.黑体_中文数字, 字体.黑体_中文数字, 字体.宋体_中文数字, 字体.宋体_中文数字)
     } else {
       panic("This doctype has not yet been supported.")
     }
@@ -141,7 +141,7 @@
 
   // 3.  设置基本样式
   // 3.1 文本和段落样式
-  show: show-cn-fakebold
+  show: if doctype == "bachelor" { show-cn-fakebold } else { show-fakebold }
   if spacing == auto and leading == auto {
     if doctype == "bachelor" {
       spacing = bachelor-spacing
@@ -180,7 +180,10 @@
       set par(first-line-indent: 0pt)
       it
     } else {
-      it
+      set text(font: fonts.宋体, size: 字号.五号)
+      set par(first-line-indent: 0pt)
+      // 表内文字段前、段后 3 磅
+      pad(y: 3pt, it)
     }
   }
   // 3.2 脚注样式
@@ -297,10 +300,12 @@
       below: array-at(heading-below, it.level),
       sticky: true,
       {
-        set par(
-          leading: if doctype == "bachelor" { bachelor-leading } else { 1em },
-          spacing: 1em,
-        )
+        if doctype == "bachelor" {
+          set par(leading: bachelor-leading, spacing: 1em)
+        } else {
+          set par(leading: 1em, spacing: 1em)
+          show regex("[A-Za-z][A-Za-z0-9 .-]*"): set text(font: fonts.黑体)
+        }
         it
       },
     )
@@ -311,6 +316,9 @@
       // 如果打上了 no-auto-pagebreak 标签，则不自动换页
       if ("label" not in it.fields() or str(it.label) != "no-auto-pagebreak") {
         pagebreak(weak: true)
+        if doctype != "bachelor" {
+          v(array-at(heading-above, it.level))
+        }
       }
     }
     if (array-at(heading-align, it.level) != auto) {
@@ -324,13 +332,32 @@
 
   // 5.  处理正文页眉
   let master-header = context {
-    set par(leading: 0pt, spacing: 0pt)
-    set text(font: fonts.宋体, size: 字号.五号)
-    align(center, emph(hydra(1, use-last: true)))
-    v(3pt)
-    line(length: 100%, stroke: 2pt)
-    v(3pt)
-    line(length: 100%, stroke: 1pt)
+    let prev-hs = query(selector(heading.where(level: 1)).before(here()))
+    let cur-hs = query(selector(heading.where(level: 1)).after(here()))
+      .filter(it => it.location().page() == here().page())
+    let h = if cur-hs.len() != 0 {
+      cur-hs.first()
+    } else if prev-hs.len() != 0 {
+      prev-hs.last()
+    } else {
+      none
+    }
+    if h == none {
+      ""
+    } else {
+      let nums = counter(heading).at(h.location())
+      let h-num = h.fields().at("numbering", default: none)
+      let num = if h-num == none {
+        none
+      } else if type(h-num) == function {
+        h-num(..nums)
+      } else {
+        numbering(h-num, ..nums)
+      }
+      let h-body = h.fields().at("body")
+      let title = if num == none { h-body } else { [#num#h-body] }
+      master-page-header(title)
+    }
   }
 
   let bachelor-header = context {
@@ -354,6 +381,7 @@
     numbering: "1",
     header: header,
     footer: page-footer,
+    header-ascent: if doctype == "bachelor" { 21.6pt } else { 12.7pt },
   )
 
   counter(page).update(1)

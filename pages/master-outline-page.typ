@@ -5,7 +5,7 @@
   depth: 3,
   indent: (0em, 1em, 1em),
   doctype: "master",
-  title-above-space: 2em,
-  title-down-space: 3em,
+  title-above-space: 0pt,
+  title-down-space: 18pt,
   font: (字体.宋体, 字体.宋体, 字体.宋体),
 )

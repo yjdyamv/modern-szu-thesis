@@ -9,7 +9,7 @@
   doctype: "bachelor",
   // 其他参数
   depth: 3,
-  title: "目　录",
+  title: "目 录",
   outlined: false,
   title-above-space: 0pt,
   title-down-space: 4pt,
@@ -24,8 +24,8 @@
   // 垂直间距
   bachelor-above: (0.85em, 0.85em, 0.85em),
   bachelor-below: (0.85em, 0.85em, 0.85em),
-  master-above: (20pt - 1em, 20pt - 1em, 20pt - 1em),
-  master-below: (20pt - 1em, 20pt - 1em, 20pt - 1em),
+  master-above: (7.1pt, 7.1pt, 7.1pt),
+  master-below: (7.1pt, 7.1pt, 7.1pt),
   indent: (0pt, 2em, 2em),
   // 全都显示点号
   fill: (repeat([.], gap: 0.15em),),

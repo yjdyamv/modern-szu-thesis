@@ -5,18 +5,32 @@
 #let bachelor-spacing = 0.5em
 #let bachelor-leading = 0.25em
 
-#let master-spacing = 23pt - 1em
-#let master-leading = 23pt - 1em
+#let master-leading = 10.1pt
+#let master-spacing = master-leading
 
 // 页码：置于页脚居中，Times New Roman 五号，无修饰线
 #let page-footer = context {
   set text(
-    font: (name: "Times New Roman", covers: "latin-in-cjk"),
+    font: 字体.宋体,
     size: 字号.五号,
     top-edge: "ascender",
     bottom-edge: "descender",
   )
   align(center, counter(page).display())
+}
+
+// 研究生论文页眉：页眉文字 + 上粗下细双横线
+#let master-page-header(title) = {
+  set par(leading: 0pt, spacing: 0pt)
+  set text(
+    font: 字体.宋体,
+    size: 字号.五号,
+  )
+  align(center, title)
+  v(1.7pt)
+  line(length: 100%, stroke: 1.5pt)
+  v(2.2pt)
+  line(length: 100%, stroke: 0.75pt)
 }
 
 // 正文字体字号
@@ -37,5 +51,5 @@
 #let bachelor-heading-above = (8pt, 8pt, 8pt, 8pt)
 #let bachelor-heading-below = (9.8pt, 9.8pt, 9.8pt, 9.8pt)
 
-#let master-heading-above = (24pt, 24pt, 12pt, 12pt)
-#let master-heading-below = (18pt, 6pt, 6pt, 6pt)
+#let master-heading-above = (24pt, 28.6pt, 16.3pt, 15.9pt)
+#let master-heading-below = (18pt, 15.3pt, 15.3pt, 15.9pt)

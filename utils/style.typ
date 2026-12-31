@@ -31,8 +31,27 @@
     "STSongti",
   ),
   // 黑体，属于「无衬线字体」，一般可以等同于英文中的 Sans Serif Font
-  // 2026 本科模板中黑体段落内的西文/数字统一使用 Times New Roman
+  // 西文/数字使用 Arial（研究生模板要求）
   黑体: (
+    (name: "Arial", covers: "latin-in-cjk"),
+    "SimHei",
+    "Source Han Sans SC",
+    "Source Han Sans",
+    "Noto Sans CJK SC",
+    "Heiti SC",
+    "STHeiti",
+  ),
+  // 中文和数字使用黑体，英文由模板另行指定 Arial（研究生标题用）
+  黑体_中文数字: (
+    "SimHei",
+    "Source Han Sans SC",
+    "Source Han Sans",
+    "Noto Sans CJK SC",
+    "Heiti SC",
+    "STHeiti",
+  ),
+  // 中文使用黑体，西文/数字使用 Times New Roman（本科标题用）
+  黑体TimesNewRoman: (
     (name: "Times New Roman", covers: "latin-in-cjk"),
     "SimHei",
     "Source Han Sans SC",
@@ -40,6 +59,15 @@
     "Noto Sans CJK SC",
     "Heiti SC",
     "STHeiti",
+  ),
+  // 中文和数字使用宋体，英文由模板另行指定 Arial（研究生二、三级标题用）
+  宋体_中文数字: (
+    "SimSun",
+    "Source Han Serif SC",
+    "Source Han Serif",
+    "Noto Serif CJK SC",
+    "Songti SC",
+    "STSongti",
   ),
   // 华文中宋（用于本科论文摘要页主标题）
   // 若系统未安装华文中宋，则回退到宋体/思源宋体

@@ -17,7 +17,7 @@
   info: (:),
   // 其他参数
   keywords: (),
-  outline-title: "摘  要",
+  outline-title: "摘 要",
   outlined: true,
   title-above-space: master-heading-above.at(0),
   title-down-space: master-heading-below.at(0),
@@ -48,53 +48,53 @@
       + info
   )
 
+  let black-font = fonts.at("黑体_中文数字", default: fonts.黑体)
+  let song-font = fonts.at("宋体", default: fonts.宋体)
+
   // 2.  正式渲染
   show: show-fakebold
 
   pagebreak(weak: true, to: if twoside { "odd" })
   [
-    #set page(header: context {
-      set par(leading: 0pt, spacing: 0pt)
-      set text(font: fonts.宋体, size: 字号.五号)
-      align(center, info.title.sum())
-      v(4pt)
-      line(length: 100%, stroke: 2pt)
-      v(3pt)
-      line(length: 100%)
-    })
+    #set page(header: context master-page-header(info.title.sum()), header-ascent: 12.7pt)
     #set text(..master-text-set)
-    #set par(leading: leading, justify: true)
+    #set par(leading: leading, spacing: spacing, justify: true)
 
     // 标记一个不可见的标题用于目录生成
     #invisible-heading(level: 1, outlined: outlined, outline-title)
 
-    //#linebreak()
     #v(title-above-space)
 
-    #align(center, text(
-      font: fonts.黑体,
-      size: 字号.三号,
-      weight: "bold",
-      "摘　要",
-    ))
-
-    //#v(-5pt)
-
-    #set text(font: fonts.宋体, size: 字号.小四)
-
-    #v(title-down-space)
+    #block(
+      width: 100%,
+      above: 0pt,
+      below: title-down-space + 10pt,
+      align(center, text(
+        font: black-font,
+        size: 字号.三号,
+        weight: "bold",
+        "摘 要",
+      )),
+    )
 
     #[
+      #set text(font: song-font, size: 字号.小四)
       #set par(
         first-line-indent: (amount: 2em, all: true),
         spacing: spacing,
         leading: leading,
+        justify: true,
       )
-
       #body
     ]
-    #linebreak()
-    #text(font: 字体.黑体)[*关键词*：]
-    #(("",) + keywords.intersperse("，")).sum()
+
+    #v(23.9pt)
+
+    #text(font: black-font, size: 字号.小四, weight: "bold")[关键词]#text(
+      font: song-font,
+      size: 字号.小四,
+      weight: "regular",
+      "：" + (("",) + keywords.intersperse("，")).sum(),
+    )
   ]
 }

@@ -11,25 +11,24 @@
   ..args,
 ) = {
   set heading(numbering: none)
-  //仅显示一级标题在目录中
+  // 仅显示一级标题在目录中
   set heading(outlined: false)
   show heading.where(level: 1): set heading(outlined: true)
-  set par(
-    first-line-indent: (amount: 0em, all: true),
-    spacing: 1em,
-    leading: 1em,
-  )
+
   let bibitem(body) = figure(kind: "bibitem", supplement: none, body)
   show figure.where(kind: "bibitem"): it => {
     set align(left)
     set text(
       size: 字号.五号,
-      weight: "bold",
+      weight: "regular",
       top-edge: "ascender",
       bottom-edge: "descender",
     )
-    box(width: 2em, it.counter.display("[1]"))
-    it.body
+    set par(leading: 0.63em, spacing: 0pt)
+    block(above: 0pt, below: 7.5pt, {
+      box(width: 2em, it.counter.display("[1]"))
+      it.body
+    })
   }
   show ref: it => {
     let e = it.element
@@ -39,15 +38,27 @@
     }
     it
   }
-  show list: set text(
-    size: 字号.小三,
-    font: 字体.黑体,
-    weight: "bold",
-    top-edge: "ascender",
-    bottom-edge: "descender",
+
+  let category(title) = block(
+    above: 21pt,
+    below: 8.3pt,
+    text(
+      size: 字号.小三,
+      font: 字体.黑体_中文数字,
+      weight: "bold",
+      top-edge: "ascender",
+      bottom-edge: "descender",
+      title,
+    ),
   )
-  show figure: set par(spacing: 1em, leading: 1em)
+
+  set par(
+    first-line-indent: (amount: 0em, all: true),
+    spacing: 0pt,
+    leading: 0.63em,
+  )
   set text(size: 字号.五号)
+
   if doctype == "master" {
     heading(level: 1)[攻读硕士学位期间的科研成果]
   } else if doctype == "doctor" {
@@ -67,35 +78,35 @@
   }
 
   if papers.len() != 0 and papers.at(0) != "" {
-    list[学术论文]
+    category[学术论文]
     for paper in papers {
       bibitem(paper)
     }
   }
 
   if monographs.len() != 0 and monographs.at(0) != "" {
-    list[专著/译注]
+    category[专著/译著]
     for monograph in monographs {
       bibitem(monograph)
     }
   }
 
   if patents.len() != 0 and patents.at(0) != "" {
-    list[专利]
+    category[专利]
     for patent in patents {
       bibitem(patent)
     }
   }
 
   if research-reports.len() != 0 and research-reports.at(0) != "" {
-    list[研究报告]
+    category[研究报告]
     for research-report in research-reports {
       bibitem(research-report)
     }
   }
 
   if other-achievements.len() != 0 and other-achievements.at(0) != "" {
-    list[其他研究成果]
+    category[其他研究成果]
     for other-achievement in other-achievements {
       bibitem(other-achievement)
     }
