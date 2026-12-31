@@ -21,7 +21,7 @@
   let cur-headings = query(
     selector(heading.where(level: level)).after(here()),
   ).filter(it => (
-    it.location().page() == loc.page()
+    it.location().page() == here().page()
   ))
   if prev-headings.len() == 0 and cur-headings.len() == 0 {
     none

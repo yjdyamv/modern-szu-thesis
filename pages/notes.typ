@@ -6,7 +6,7 @@
 #let note-counter = counter("note")
 
 // 正文中的注释锚点：显示可点击的上标 ①②③…，同时记录注释正文。
-// 点击上标会跳转到文末“注释”一节中对应的条目。
+// 正文上标与文末“注释”条目之间可以双向点击跳转。
 #let note(body) = {
   note-counter.step()
   [
