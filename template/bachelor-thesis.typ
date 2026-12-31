@@ -1,5 +1,7 @@
 #import "../lib.typ": documentclass, indent
-// 此模板仅用于本科生毕业论文。由于研究生与本科生论文主体顺序不一致，故分成两个文件。你可以删除另一个用于研究生论文的文件
+#import "../utils/style.typ": 字体, 字号
+#import "../utils/three-line-table.typ": three-line-table
+// 此模板仅用于本科生毕业论文。由于研究生与本科生论文主体顺序不一致，故分成两个文件。你可以删除另一个用于本科生论文的文件
 // 你首先应该安装仓库 fonts 目录（https://github.com/yjdyamv/modern-szu-thesis/tree/main/fonts）里的所有字体，
 // 如果是 Web App 上编辑，你应该手动上传fonts/FangZheng里的字体，否则不能正常使用「楷体」和「仿宋」，导致显示错误。
 
@@ -26,7 +28,7 @@
   notes,
 ) = documentclass(
   // doctype: "bachelor", // "bachelor" | "master" | "doctor", 文档类型，默认为本科生 bachelor
-  // degree: "academic",  // "academic" | "professional", 学位类型，默认为学术型 academic
+  // degree: "academic",  // "academic" | "professional"，学位类型，默认为学术型 academic
   // anonymous: true,  // 盲审模式
   // majortype: "sci", //"sci" | "art", 学科类别，默认为理工，可选为社科
   twoside: false, // 双面模式，会加入空白页，便于打印
@@ -54,6 +56,13 @@
   bibliography: bibliography.with("ref.bib"),
 )
 
+// 图表下方的说明文字（小五号宋体）
+#let figure-note(body) = {
+  set par(first-line-indent: 0pt, justify: true)
+  set text(font: 字体.宋体, size: 字号.小五)
+  body
+}
+
 // 文稿设置
 #show: doc
 
@@ -76,9 +85,14 @@
 
 // 中文摘要
 #abstract(
-  keywords: ("我", "就是", "测试用", "关键词"),
+  keywords: (
+    "关键词一",
+    "关键词二",
+    "关键词三",
+    "关键词四（一般3—4个，每词一般6字以内，分号分隔，五号楷体）",
+  ),
 )[
-  中文摘要
+  中文摘要内容。（不少于200字，五号楷体，单倍行距，段前段后0.5行，两端对齐）
 ]
 
 // 插图目录
@@ -94,117 +108,89 @@
 // ]
 
 // 正文
+// 第一章与中文摘要、关键词同页，不自动换页；如需另起一页可删除 <no-auto-pagebreak>
 
-= 导　论
+= 引言 <no-auto-pagebreak>
 
-== 列表
+正文内容。（本科毕业论文正文字数不少于12000字；正文五号宋体，单倍行距，段前段后0.5行，两端对齐；一级标题不大于三号黑体加粗，二、三级依次小半号）
 
-=== 无序列表
+正文内容#[@蒋有绪1998]，正文内容#[@中国力学学会1990 @WHO1970]。正文内容#note[注释内容。（非必需，如有需要可按此格式补充，标题五号楷体加粗，内容小五号楷体顶格）]。
 
-- 无序列表项一
-- 无序列表项二
-  - 无序子列表项一
-  - 无序子列表项二
+== 二级标题
 
-=== 有序列表
+正文内容。
 
-+ 有序列表项一
-+ 有序列表项二
-  + 有序子列表项一
-  + 有序子列表项二
+=== 三级标题
 
-=== 术语列表
+（1）分点内容。
 
-/ 术语一: 术语解释
-/ 术语二: 术语解释
+（2）分点内容。
 
-== 图表
+（3）分点内容。
 
-引用@tbl:timing，引用@tbl:timing-tlt，以及@fig:szu-logo。引用图表时，表格和图片分别需要加上 `tbl:`和`fig:` 前缀才能正常显示编号。
+= 一级标题
 
-段距测试
+== 二级标题
 
-#align(center, (
-  stack(dir: ltr)[
-    #figure(
-      table(
-        align: center + horizon,
-        columns: 4,
-        [t], [1], [2], [3],
-        [y], [0.3s], [0.4s], [0.8s],
-      ),
-      caption: [常规表],
-    ) <timing>
-  ][
-    #h(50pt)
-  ][
-    #figure(
-      table(
-        columns: 4,
-        stroke: none,
-        table.hline(),
-        [t], [1], [2], [3],
-        table.hline(stroke: .5pt),
-        [y], [0.3s], [0.4s], [0.8s],
-        table.hline(),
-      ),
-      caption: [三线表],
-    ) <timing-tlt>
-  ]
-))
+正文内容，见表1。
 
 #figure(
-  image("images/szu-logo-black.svg", width: 20%),
-  caption: [图片测试],
-) <szu-logo>
+  kind: table,
+  three-line-table(
+    columns: (99.2pt, 99.2pt, 99.2pt, 99.2pt),
+    header: ([项目], [列一], [列二], [列三]),
+    rows: (
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+    ),
+  ),
+  caption: [表格标题（小五号宋体，表次顺序编号并随文排）],
+) <tbl:sample>
+
+#figure-note[注：表格说明。（非必需，如有需要可按此格式补充，小五号宋体）]
+
+== 二级标题
+
+正文内容，如图1所示。
 
 #figure(
-  image("images/szu-logo-black.svg", width: 20%),
-  caption: [图片测试],
-) <szu-logo1>
+  align(center, block(
+    width: 311.8pt,
+    height: 96.4pt,
+    stroke: (paint: rgb("#777777"), thickness: 0.75pt, dash: "dashed"),
+    {
+      align(center + horizon, text(font: 字体.宋体, size: 字号.五号, [插图位置]))
+    },
+  )),
+  caption: [插图标题（小五号宋体，图次顺序编号并随文排）],
+) <fig:sample>
 
-== 数学公式
+#figure-note[说明：插图说明。（非必需，如有需要可按此格式补充，小五号宋体）]
 
-可以像 Markdown 一样写行内公式 $x + y$，以及带编号的行间公式：
+== 二级标题
 
-$ phi.alt := (1 + sqrt(5)) / 2 $ <ratio>
+正文内容，见式（1）。
 
-引用数学公式需要加上 `eqt:` 前缀，则由@eqt:ratio，我们有：
+$ y = a x + b $ <eq:sample>
 
-$ F_n = floor(1 / sqrt(5) phi.alt^n) $
+式中，变量含义说明。
 
-我们也可以通过 `<->` 标签来标识该行间公式不需要编号
+= 一级标题
 
-$ y = integral_1^2 x^2 dif x $ <->
+正文内容。
 
-而后续数学公式仍然能正常编号。
+== 二级标题
 
-$ F_n = floor(1 / sqrt(5) phi.alt^n) $
+正文内容#[@张志祥1998 @河北绿洲2001 @李炳穆2000]，正文内容#note[注释内容。]。
 
-== 参考文献
+== 二级标题
 
-可以像这样引用参考文献：图书#[@蒋有绪1998 @WHO1970]和会议#[@中国力学学会1990]#note[第二条注释示例。]。
+正文内容。
 
-== 代码块
+= 结论 <no-auto-pagebreak>
 
-代码块支持语法高亮。引用时需要加上 `lst:` @lst:code
-
-#figure(
-  ```py
-  def add(x, y):
-    return x + y
-  ```,
-  caption: [代码块],
-) <code>
-
-
-= 正　文
-
-== 正文子标题
-
-=== 正文子子标题
-
-正文内容#note[注释内容示例。]
+结论内容。
 
 
 // 手动分页
@@ -222,7 +208,9 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 
 // 致谢
 #acknowledgement[
-  感谢深圳大学，感谢所有给予我帮助的老师和同学。
+  致谢内容。（标题小四号黑体加粗，正文五号宋体，单倍行距，段前段后0.5行，两端对齐）
+
+  致谢内容。
 ]
 
 // 手动分页
@@ -232,23 +220,39 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 
 // 英文摘要
 #abstract-en(
-  keywords: ("Dummy", "Keywords", "Here", "It Is"),
+  keywords: (
+    "keyword 1",
+    "keyword 2",
+    "keyword 3",
+    "keyword 4（一般3—4个，五号，Times New Roman体，分号分隔，与中文关键词对应）",
+  ),
 )[
-  English abstract
+  English abstract content.（五号，Times New Roman体，与中文摘要对应）
 ]
 
 // 附录
 #show: appendix
 
-= 关于XXX的自查表
+= 附录标题
 
-== 附录子标题
+附录内容。（非必需，如有需要可按此格式补充）
 
-=== 附录子子标题
-
-附录内容，这里也可以加入图片，例如@fig:appendix-img。
+附录内容，见表2。
 
 #figure(
-  image("images/szu-logo-black.svg", width: 20%),
-  caption: [图片测试],
-) <appendix-img>
+  kind: table,
+  three-line-table(
+    columns: (99.2pt, 99.2pt, 99.2pt, 99.2pt),
+    header: ([项目], [列一], [列二], [列三]),
+    rows: (
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+      ([内容], [数据], [数据], [数据]),
+    ),
+  ),
+  caption: [表格标题],
+) <tbl:appendix>
+
+#figure-note[注：表格说明。（非必需，如有需要可按此格式补充，小五号宋体）]
