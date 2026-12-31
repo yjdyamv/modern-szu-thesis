@@ -24,6 +24,8 @@
   list-of-tables,
   notation,
   acknowledgement,
+  academic-review,
+  defense-resolution,
 ) = documentclass(
   doctype: "master", //  "master" | "doctor", 文档类型，默认为硕士生 master
   degree: "academic", // "academic" | "professional", 学位类型，默认为学术型 academic
@@ -275,4 +277,8 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
   //other-achievements: ("",)
 )
 
-//请自行附上“指导教师对研究生学位论文的学术评语”（扫描版）和“答辩委员会决议书”（扫描版）
+// 指导教师对研究生学位论文的学术评语
+#academic-review()
+
+// 答辩委员会决议书（含出席名单与决议两页）
+#defense-resolution()

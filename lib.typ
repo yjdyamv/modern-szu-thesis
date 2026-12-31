@@ -27,6 +27,7 @@
 #import "pages/notation.typ": notation
 #import "pages/acknowledgement.typ": acknowledgement
 #import "pages/notes.typ": notes
+#import "pages/review-forms.typ": academic-review-page, defense-resolution-page
 #import "utils/custom-cuti.typ": *
 #import "utils/bilingual-bibliography.typ": bilingual-bibliography
 #import "utils/custom-numbering.typ": (
@@ -292,6 +293,14 @@
     // 注释页（可选）
     notes: (..args) => {
       notes(doctype: doctype, ..args)
+    },
+    // 指导教师对研究生学位论文的学术评语（研究生）
+    academic-review: (..args) => {
+      academic-review-page(doctype: doctype, info: info, ..args)
+    },
+    // 答辩委员会决议书（研究生）
+    defense-resolution: (..args) => {
+      defense-resolution-page(doctype: doctype, info: info, ..args)
     },
   )
 }
