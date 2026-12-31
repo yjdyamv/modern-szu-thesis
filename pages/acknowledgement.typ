@@ -25,6 +25,7 @@
     if doctype == "bachelor" {
       // 本科模板：标题小四号黑体加粗、左对齐，正文五号宋体
       [
+        #v(1.6pt)
         #show heading: it => {}
         #invisible-heading(level: 1, outlined: outlined, title)
         #block(

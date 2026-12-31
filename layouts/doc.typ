@@ -24,11 +24,14 @@
   }
 
   // 3.  基本的样式设置
-  set text(fallback: fallback, lang: lang)
+  set text(fallback: fallback, lang: lang, cjk-latin-spacing: none)
   set page(margin: margin)
 
   // 4.  PDF 元信息
   set document(title: (("",) + info.title).sum(), author: info.author)
+
+  // 保持中文全角标点宽度，避免 Typst 默认标点挤压导致每行可容纳更多文字
+  show regex("[，。：；？！、（《〈【〔〖［「『｛）》〉】〕〗］」』｝]"): it => box(width: 1em, it)
 
   it
 }

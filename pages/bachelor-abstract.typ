@@ -14,8 +14,8 @@
   keywords: (),
   outline-title: "中文摘要",
   outlined: true,
-  leading: 0.5em,
-  spacing: 0.86em,
+  leading: 0.22em,
+  spacing: 0.79em,
   body,
 ) = {
   // 1.  默认参数
