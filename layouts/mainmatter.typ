@@ -173,7 +173,13 @@
   set par(spacing: spacing, leading: leading, justify: justify)
   set text(..text-args)
   show raw: set text(font: fonts.等宽)
-  // 本科模板表内文字：小五号宋体
+  // 研究生表格单元格上下留白各增加 3 磅
+  set table(inset: if doctype == "bachelor" {
+    (x: 5pt, y: 5pt)
+  } else {
+    (x: 5pt, y: 8pt)
+  })
+  // 表内文字：本科小五号宋体，研究生五号宋体
   show table.cell: it => {
     if doctype == "bachelor" {
       set text(font: fonts.宋体, size: 字号.小五)
@@ -182,8 +188,7 @@
     } else {
       set text(font: fonts.宋体, size: 字号.五号)
       set par(first-line-indent: 0pt)
-      // 表内文字段前、段后 3 磅
-      pad(y: 3pt, it)
+      it
     }
   }
   // 3.2 脚注样式

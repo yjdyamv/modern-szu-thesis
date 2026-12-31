@@ -40,7 +40,7 @@
     grade: "20XX",
     student-id: "1234567890",
     author: "张三",
-    author-en: "Ming Xing",
+    author-en: "Zhang San",
     department: "某学院",
     department-en: "School of Chemistry and Chemical Engineering",
     major: "某专业",
