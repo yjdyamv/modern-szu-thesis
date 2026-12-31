@@ -183,9 +183,9 @@
   } else {
     v(20pt)
     v(22pt)
-    // 封面图标
-    pad(image("../assets/vi/szu.svg", width: 200pt), left: 0.4cm)
-    v(-9pt)
+    // 封面文字标识（与官方模板的华文行楷字形一致）
+    pad(image("../assets/vi/szu.svg", width: 187.24pt), right: 1.4pt)
+    v(-3.8pt)
   }
 
   // 将中文之间的空格间隙从 0.25 em 调整到 0.5 em
