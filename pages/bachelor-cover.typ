@@ -97,77 +97,71 @@
     }
   }
 
-  let info-value(key, body, width: 100%) = {
+  let info-width = 272pt
+
+  let value-content(key, body) = {
+    let content = if anonymous and (key in anonymous-info-keys) {
+      "██████████"
+    } else if (key in bold-info-value) {
+      text(show-cn-fakebold(body))
+    } else {
+      body
+    }
+    text(
+      font: fonts.at(info-value-font, default: "宋体"),
+      size: 字号.三号,
+      weight: if (key in bold-info-keys) { bold-level } else { "regular" },
+      bottom-edge: "descender",
+      content,
+    )
+  }
+
+  let info-value(key, body, width: 100%, shift: 0pt) = {
     set align(center)
     rect(
       width: width,
       inset: info-inset,
       stroke: (bottom: stroke-width + black),
-      text(
-        font: fonts.at(info-value-font, default: "宋体"),
-        size: 字号.三号,
-        weight: if (key in bold-info-keys) { bold-level } else { "regular" },
-        bottom-edge: "descender",
-        body,
-      ),
+      move(dx: -shift, value-content(key, body)),
     )
   }
 
-  let info-long-value(key, body, width: 100%) = {
-    info-value(
-      key,
-      if anonymous and (key in anonymous-info-keys) {
-        "██████████"
-      } else {
-        if (key in bold-info-value) {
-          text(show-cn-fakebold(body))
-        } else {
-          body
-        }
-      },
-      width: width,
-    )
-  }
-
-  let info-short-value(key, body) = {
-    info-value(key, if anonymous and (key in anonymous-info-keys) {
-      "█████"
+  let field-row(key-text, key, body) = context {
+    let key-cell = info-key(key-text)
+    let key-take = measure(key-cell).width + column-gutter + 8pt
+    let content-width = measure(value-content(key, body)).width
+    // 短内容统一居中到信息栏中轴；长内容放回自己的下划线区域居中，
+    // 避免压住左侧标签，同时充分利用右侧空间。
+    let shift = if content-width <= info-width - 2 * key-take {
+      key-take / 2
     } else {
-      body
-    })
+      0pt
+    }
+    grid(
+      columns: (auto, 1fr),
+      column-gutter: column-gutter + 8pt,
+      key-cell,
+      info-value(key, body, shift: shift),
+    )
   }
-
-  let field-row(key-cell, value-cell) = grid(
-    columns: (auto, 1fr),
-    column-gutter: column-gutter + 8pt,
-    key-cell,
-    value-cell,
-  )
 
   let title-rows = ()
   for (i, title) in info.title.enumerate() {
     if i == 0 {
-      title-rows.push(field-row(
-        info-key("题目："),
-        info-long-value("title", title),
-      ))
+      title-rows.push(field-row("题目：", "title", title))
     } else {
       // 标题后续行占用左侧信息栏空位，下划线横跨整个信息栏宽度
-      title-rows.push(grid(
-        columns: (1fr,),
-        column-gutter: column-gutter,
-        info-long-value("title", title),
-      ))
+      title-rows.push(info-value("title", title))
     }
   }
 
   let info-rows = (
-    field-row(info-key("姓名："), info-long-value("author", info.author)),
-    field-row(info-key("专业："), info-long-value("major", info.major)),
-    field-row(info-key("学院（部）："), info-long-value("department", info.department)),
-    field-row(info-key("学号："), info-long-value("student-id", info.student-id)),
-    field-row(info-key("指导教师："), info-long-value("supervisor", info.supervisor.at(0))),
-    field-row(info-key("职称："), info-long-value("supervisor", info.supervisor.at(1))),
+    field-row("姓名：", "author", info.author),
+    field-row("专业：", "major", info.major),
+    field-row("学院（部）：", "department", info.department),
+    field-row("学号：", "student-id", info.student-id),
+    field-row("指导教师：", "supervisor", info.supervisor.at(0)),
+    field-row("职称：", "supervisor", info.supervisor.at(1)),
   )
 
   // 4.  正式渲染
@@ -201,7 +195,7 @@
     v(77.2pt)
   }
 
-  align(left, pad(left: 64pt, block(width: 272pt, align(left, stack(
+  align(left, pad(left: 64pt, block(width: info-width, align(left, stack(
     dir: ttb,
     spacing: row-gutter,
     ..title-rows,

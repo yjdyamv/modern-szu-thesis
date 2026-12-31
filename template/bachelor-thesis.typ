@@ -131,7 +131,11 @@
     height: 96.4pt,
     stroke: (paint: rgb("#777777"), thickness: 0.75pt, dash: "dashed"),
     {
-      align(center + horizon, text(font: 字体.宋体, size: 字号.五号, [插图位置]))
+      align(center + horizon, text(
+        font: 字体.宋体,
+        size: 字号.五号,
+        [插图位置],
+      ))
     },
   )),
   caption: [插图标题（小五号宋体，图次顺序编号并随文排）],
