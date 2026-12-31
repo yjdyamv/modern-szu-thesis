@@ -7,58 +7,10 @@
 >
 > **本模板发版晚于主线，建议使用主线以得到最新的模板**
 
-## 优势
-
-可以通过OrangeX4的[知乎文章](https://zhuanlan.zhihu.com/p/669097092)来进一步了解typst的优势
-
-- 编译快
-- 制作模板能力强
-- 现代的编程语言
-- 有强大的控制力，也有标记模式
-
-## 劣势
-
-- 新兴排版语言，积累较少
-- 不够稳定，还处于发展状态
-
-## 使用帮助
-
-### 在线编辑
-
-官方提供的在线编辑器，在这里你可以通过搜索模板而使用它
-**由于官方在线编辑器没有提供字体，因此你需要上传/font目录下的字体才可以正常显示字体。**
-(ps: 虽然与 Overleaf 看起来相似，但是它们底层原理并不相同。Overleaf 是在后台服务器运行了一个 LaTeX 编译器，本质上是计算密集型的服务；而 Typst 只需要在浏览器端使用 WASM 技术执行，本质上是 IO 密集型的服务，所以对服务器压力很小（只需要负责文件的云存储与协作同步功能）。)
-
-![webapp](imgs/webapp.png)
-![template](imgs/template.png)
-
-### VS Code 本地编辑（推荐）
-
-配置相当简单。
-
-1. 在 VS Code 中安装 [Tinymist Typst](https://github.com/Myriad-Dreamin/tinymist) 。此插件负责语法高亮、错误检查、编译预览文档、格式化文档等功能。
-   - 你还可以下载[OrangeX4](https://github.com/OrangeX4)开发的 Typst Sync 和 Typst Sympy Calculator 插件，前者提供了本地包的云同步功能，后者提供了基于 Typst 语法的科学计算器功能。
-2. 按下 `Ctrl + Shift + P` 打开命令界面，输入 `Typst: Show available Typst templates (gallery) for picking up a template` 打开 Tinymist 提供的 `Template Gallery`，然后从里面找到 modern-szu-thesis，点击 ❤ 按钮进行收藏，以及点击 + 号，注意需为空文件夹，就可以创建对应的论文模板了。
-3. 最后用 VS Code 打开生成的目录，打开 `master-thesis.typ` / `bachelor-thesis.typ` 文件，并按下 `Ctrl + K V` 进行实时编辑和预览。
-
-![gallery](imgs/gallery.png)
-![vsc-template](imgs/vsc-template.png)
-
-> [!TIP]
-> 不过还是建议使用仓库主线
->
-> ```bash
-> git clone https://github.com/yjdyamv/modern-szu-thesis.git
-> ```
->
-> ![vsc-git-template](imgs/vsc-git-template.png)
+克隆本仓库后即可开始写作
 
 ## 计划路线图
 
-- **说明文档**
-  - [ ] 编写更加细致的说明文档，考虑使用[tidy](https://typst.app/universe/package/tidy)编写，
-- **全局配置**
-  - [x] 类似 LaTeX 中的`documentclass`的全局信息配置
 - **本科生毕业论文**
   - [x] 封面复刻
   - [x] 诚信声明
@@ -116,6 +68,8 @@ ps:你深的本科生和研究生论文在主体顺序上有所不同，故分�
 
 - [深圳大学本科生毕业论文(设计)撰写规范及要求（修订）](https://jwb.szu.edu.cn/info/1358/2010.htm)
 - [深圳大学研究生学位论文格式规范及格式模板（2024年1月）](https://gra.szu.edu.cn/info/1041/3551.htm)
+
+本模板的排版参考标准为官方文件（doc、docx等文档）在wps导出的pdf
 
 ## 其他相关
 
