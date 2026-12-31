@@ -1,7 +1,4 @@
-#import "@preview/pinit:0.2.2": pin, pinit-place
 #import "../utils/style.typ": 字体, 字号
-#import "../utils/double-underline.typ": double-underline
-#import "../utils/custom-tablex.typ": colspanx, gridx
 #import "../utils/custom-cuti.typ": *
 #import "../utils/invisible-heading.typ": invisible-heading
 #import "../utils/text-config.typ": *
@@ -21,15 +18,6 @@
   outlined: true,
   title-above-space: master-heading-above.at(0),
   title-down-space: master-heading-below.at(0),
-  abstract-title-weight: "regular",
-  stroke-width: 0.5pt,
-  info-value-align: center,
-  info-inset: (x: 0pt, bottom: 0pt),
-  info-key-width: 74pt,
-  grid-inset: 0pt,
-  column-gutter: 2pt,
-  row-gutter: 10pt,
-  anonymous-info-keys: ("author-en", "supervisor-en", "supervisor-ii-en"),
   leading: master-leading,
   spacing: master-spacing,
   body,
@@ -39,10 +27,6 @@
   info = (
     (
       title-en: "SZU Thesis Template for Typst",
-      author-en: "Zhang San",
-      department-en: "XX Department",
-      major-en: "XX Major",
-      supervisor-en: "Professor Li Si",
     )
       + info
   )

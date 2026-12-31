@@ -19,11 +19,9 @@
   column-gutter: 0pt,
   row-gutter: 14.2pt,
   anonymous-info-keys: (
-    "grade",
     "student-id",
     "author",
     "supervisor",
-    "supervisor-ii",
   ),
   bold-info-keys: (
     "title",
@@ -49,7 +47,6 @@
   info = (
     (
       title: ("基于 Typst 的", "深圳大学学位论文"),
-      grade: "20XX",
       student-id: "1234567890",
       author: "张三",
       department: "某学院",

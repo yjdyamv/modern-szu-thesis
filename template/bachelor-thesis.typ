@@ -1,4 +1,4 @@
-#import "../lib.typ": documentclass, indent
+#import "../lib.typ": documentclass
 #import "../utils/style.typ": 字体, 字号
 #import "../utils/three-line-table.typ": three-line-table
 // 此模板仅用于本科生毕业论文。由于研究生与本科生论文主体顺序不一致，故分成两个文件。你可以删除另一个用于本科生论文的文件
@@ -20,17 +20,10 @@
   abstract-en,
   bilingual-bibliography,
   outline-page,
-  list-of-figures,
-  list-of-tables,
-  notation,
   acknowledgement,
   note,
   notes,
 ) = documentclass(
-  // doctype: "bachelor", // "bachelor" | "master" | "doctor", 文档类型，默认为本科生 bachelor
-  // degree: "academic",  // "academic" | "professional"，学位类型，默认为学术型 academic
-  // anonymous: true,  // 盲审模式
-  // majortype: "sci", //"sci" | "art", 学科类别，默认为理工，可选为社科
   twoside: false, // 双面模式，会加入空白页，便于打印
   // 你会发现 Typst 有许多警告，这是因为 modern-szu-thesis 加入了很多不必要的 fallback 字体
   // 你可以自定义字体消除警告，先英文字体后中文字体，应传入「宋体」、「黑体」、「楷体」、「仿宋」、「等宽」
@@ -38,18 +31,11 @@
   info: (
     title: ("基于 Typst 的", "深圳大学学位论文"),
     title-en: "My Title in English",
-    grade: "20XX",
     student-id: "1234567890",
     author: "张三",
-    author-en: "Ming Xing",
     department: "某学院",
-    department-en: "School of Chemistry and Chemical Engineering",
     major: "某专业",
-    major-en: "Chemistry",
     supervisor: ("李四", "教授"),
-    supervisor-en: "Professor My Supervisor",
-    // supervisor-ii: ("王五", "副教授"),
-    // supervisor-ii-en: "Professor My Supervisor",
     submit-date: datetime.today(),
   ),
   // 参考文献源
@@ -65,9 +51,6 @@
 
 // 文稿设置
 #show: doc
-
-// 字体展示测试页
-// #fonts-display-page()
 
 // 封面页
 #cover()
@@ -94,18 +77,6 @@
 )[
   中文摘要内容。（不少于200字，五号楷体，单倍行距，段前段后0.5行，两端对齐）
 ]
-
-// 插图目录
-// #list-of-figures()
-
-// 表格目录
-// #list-of-tables()
-
-// 符号表（可选）
-// #notation[
-//   / DFT: 密度泛函理论 (Density functional theory)
-//   / DMRG: 密度矩阵重正化群密度矩阵重正化群密度矩阵重正化群 (Density-Matrix Reformation-Group)
-// ]
 
 // 正文
 // 第一章与中文摘要、关键词同页，不自动换页；如需另起一页可删除 <no-auto-pagebreak>

@@ -27,11 +27,7 @@
   anonymous-info-keys: (
     "student-id",
     "author",
-    "author-en",
     "supervisor",
-    "supervisor-en",
-    "supervisor-ii",
-    "supervisor-ii-en",
   ),
   datetime-display: datetime-master-cover-display,
   datetime-en-display: datetime-en-display,
@@ -41,7 +37,6 @@
   info = (
     (
       title: ("基于 Typst 的", "深圳大学学位论文"),
-      grade: "20XX",
       student-id: "1234567890",
       author: "张三",
       department: "某学院",
@@ -69,17 +64,6 @@
     type(info.submit-date) == datetime,
     message: "submit-date must be datetime.",
   )
-  // 2.4 处理 degree
-  info.degree = if info.degree == auto {
-    if doctype == "doctor" {
-      "工程博士"
-    } else if doctype == "master" {
-      "工程硕士"
-    } else {
-      panic("This doctype has not yet been supported.")
-    }
-  }
-
   let black-font = fonts.at("黑体_中文数字", default: fonts.黑体)
   let song-font = fonts.at("宋体", default: fonts.宋体)
 

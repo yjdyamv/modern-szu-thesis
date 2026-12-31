@@ -32,12 +32,6 @@
   show: show-cn-fakebold
   pagebreak(weak: true, to: if twoside { "odd" })
 
-  //v(6pt)
-
-  //align(center, image("../assets/vi/nju-emblem-purple.svg", width: 1.95cm))
-
-  //v(12pt)
-
   v(101.7pt)
 
   align(center, text(
@@ -47,7 +41,6 @@
     "深圳大学本科毕业论文（设计）诚信声明",
   ))
 
-  //v(3cm)
   v(55.3pt)
 
   block[

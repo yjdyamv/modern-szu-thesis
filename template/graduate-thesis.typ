@@ -1,4 +1,4 @@
-#import "../lib.typ": documentclass, indent
+#import "../lib.typ": documentclass
 // 此模板仅用于研究生毕业论文。由于研究生与本科生论文主体顺序不一致，故分成两个文件。你可以删除另一个用于本科生论文的文件
 // 你首先应该安装仓库 fonts 目录（https://github.com/yjdyamv/modern-szu-thesis/tree/main/fonts）里的所有字体，
 // 如果是 Web App 上编辑，你应该手动上传fonts/FangZheng里的字体，否则不能正常使用「楷体」和「仿宋」，导致显示错误。
@@ -13,15 +13,12 @@
   doctype,
   achievement,
   // 页面函数
-  fonts-display-page,
   cover,
   decl-page,
   abstract,
   abstract-en,
   bilingual-bibliography,
   outline-page,
-  list-of-figures,
-  list-of-tables,
   notation,
   acknowledgement,
   academic-review,
@@ -29,36 +26,21 @@
 ) = documentclass(
   doctype: "master", //  "master" | "doctor", 文档类型，默认为硕士生 master
   degree: "academic", // "academic" | "professional", 学位类型，默认为学术型 academic
-  // anonymous: true,  // 盲审模式
   majortype: "sci", //"sci" | "art", 学科类别，默认为理工，可选为社科
   twoside: false, // 双面模式，会加入空白页，便于打印
   // 可自定义字体，先英文字体后中文字体，应传入「宋体」、「黑体」、「楷体」、「仿宋」、「等宽」
-  // fonts: (楷体: ("Times New Roman", "FZKai-Z03S")),
   info: (
     title: ("基于 Typst 的", "深圳大学学位论文"),
     title-en: "My Title in English",
-    grade: "20XX",
     student-id: "1234567890",
     author: "张三",
-    author-en: "Zhang San",
     department: "某学院",
-    department-en: "School of Chemistry and Chemical Engineering",
     major: "某专业",
-    major-en: "Chemistry",
     supervisor: ("李四", "教授"),
-    supervisor-en: "Professor My Supervisor",
-    // supervisor-ii: ("王五", "副教授"),
-    // supervisor-ii-en: "Professor My Supervisor",
     submit-date: datetime.today(),
-    //下为研究生项
-    //UDC
+    // 研究生信息
     udc: "",
-    //分类号
     clc: "",
-    //学校代码 默认深圳大学
-    //school-code: "",
-    //密级 默认公开
-    //secret-level: "",
   ),
   // 参考文献源
   bibliography: bibliography.with("ref.bib"),
@@ -66,9 +48,6 @@
 
 // 文稿设置
 #show: doc
-
-// 字体展示测试页
-// #fonts-display-page()
 
 // 封面页
 #cover()
@@ -108,12 +87,6 @@
   / $Delta G^!=$: 活化自由能 (Activation Free Energy)
   / $nu_i$: 虚频 (Imaginary Frequency)
 ]
-
-// 插图目录
-//#list-of-figures()
-
-// 表格目录
-//#list-of-tables()
 
 // 正文
 #show: mainmatter

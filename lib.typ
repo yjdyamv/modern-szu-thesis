@@ -59,36 +59,18 @@
     (
       title: ("基于 Typst 的", "深圳大学学位论文"),
       title-en: "SZU Thesis Template for Typst",
-      grade: "20XX",
       student-id: "1234567890",
       author: "张三",
-      author-en: "Zhang San",
       department: "某学院",
-      department-en: "XX Department",
       major: "某专业",
       major-categories: "工学",
-      major-en: "XX Major",
-      field: "某方向",
-      field-en: "XX Field",
       supervisor: ("李四", "教授"),
-      supervisor-en: "Professor Li Si",
-      supervisor-ii: (),
-      supervisor-ii-en: "",
       submit-date: datetime.today(),
-      // 以下为研究生项
-      defend-date: datetime.today(),
-      confer-date: datetime.today(),
-      bottom-date: datetime.today(),
-      chairman: "某某某 教授",
-      reviewer: ("某某某 教授", "某某某 教授"),
+      // 研究生信息
       clc: "O643.12",
       udc: "544.4",
       secret-level: "公开",
-      supervisor-contact: "深圳大学 广东省深圳市南山区南海大道3688号",
-      email: "xyz@mails.szu.edu.cn",
       school-code: "10590",
-      degree: auto,
-      degree-en: auto,
     )
       + info
   )
