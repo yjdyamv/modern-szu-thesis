@@ -1,4 +1,4 @@
-#import "../lib.typ": documentclass, three-line-table, 字体, 字号
+#import "../lib.typ": documentclass, 字体, 字号
 // 此模板仅用于本科生毕业论文。由于研究生与本科生论文主体顺序不一致，故分成两个文件。你可以删除另一个用于本科生论文的文件
 // 你首先应该安装仓库 fonts 目录（https://github.com/yjdyamv/modern-szu-thesis/tree/main/fonts）里的所有字体，
 // 如果是 Web App 上编辑，你应该手动上传fonts/FangZheng里的字体，否则不能正常使用「楷体」和「仿宋」，导致显示错误。
@@ -103,14 +103,17 @@
 
 #figure(
   kind: table,
-  three-line-table(
+  table(
     columns: (99.2pt, 99.2pt, 99.2pt, 99.2pt),
-    header: ([项目], [列一], [列二], [列三]),
-    rows: (
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-    ),
+    align: center + horizon,
+    stroke: none,
+    table.hline(stroke: 1.2pt),
+    [项目], [列一], [列二], [列三],
+    table.hline(stroke: 0.5pt),
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    table.hline(stroke: 1.2pt),
   ),
   caption: [表格标题（小五号宋体，表次顺序编号并随文排）],
 ) <tbl:sample>
@@ -212,16 +215,19 @@ $ y = a x + b $ <eq:sample>
 
 #figure(
   kind: table,
-  three-line-table(
+  table(
     columns: (99.2pt, 99.2pt, 99.2pt, 99.2pt),
-    header: ([项目], [列一], [列二], [列三]),
-    rows: (
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-      ([内容], [数据], [数据], [数据]),
-    ),
+    align: center + horizon,
+    stroke: none,
+    table.hline(stroke: 1.2pt),
+    [项目], [列一], [列二], [列三],
+    table.hline(stroke: 0.5pt),
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    [内容], [数据], [数据], [数据],
+    table.hline(stroke: 1.2pt),
   ),
   caption: [表格标题],
 ) <tbl:appendix>
