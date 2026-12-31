@@ -26,7 +26,7 @@
 #import "pages/list-of-tables.typ": list-of-tables
 #import "pages/notation.typ": notation
 #import "pages/acknowledgement.typ": acknowledgement
-#import "pages/notes.typ": notes
+#import "pages/notes.typ": note, notes
 #import "pages/review-forms.typ": academic-review-page, defense-resolution-page
 #import "utils/custom-cuti.typ": *
 #import "utils/bilingual-bibliography.typ": bilingual-bibliography
@@ -290,7 +290,9 @@
         ..args,
       )
     },
-    // 注释页（可选）
+    // 正文中的注释（自动汇总到注释页）
+    note: note,
+    // 注释页（可选，自动列出正文中的注释）
     notes: (..args) => {
       notes(doctype: doctype, ..args)
     },

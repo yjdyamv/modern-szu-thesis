@@ -2,7 +2,7 @@
 // magic number
 
 // 正文行距、段距
-#let bachelor-spacing = 0.5em
+#let bachelor-spacing = 0.86em
 #let bachelor-leading = 0.25em
 
 #let master-leading = 10.1pt

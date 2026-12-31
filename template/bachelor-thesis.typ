@@ -22,6 +22,7 @@
   list-of-tables,
   notation,
   acknowledgement,
+  note,
   notes,
 ) = documentclass(
   // doctype: "bachelor", // "bachelor" | "master" | "doctor", 文档类型，默认为本科生 bachelor
@@ -121,6 +122,8 @@
 
 引用@tbl:timing，引用@tbl:timing-tlt，以及@fig:szu-logo。引用图表时，表格和图片分别需要加上 `tbl:`和`fig:` 前缀才能正常显示编号。
 
+段距测试
+
 #align(center, (
   stack(dir: ltr)[
     #figure(
@@ -180,7 +183,7 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 
 == 参考文献
 
-可以像这样引用参考文献：图书#[@蒋有绪1998 @WHO1970]和会议#[@中国力学学会1990]。
+可以像这样引用参考文献：图书#[@蒋有绪1998 @WHO1970]和会议#[@中国力学学会1990]#note[第二条注释示例。]。
 
 == 代码块
 
@@ -201,7 +204,7 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 
 === 正文子子标题
 
-正文内容
+正文内容#note[注释内容示例。]
 
 
 // 手动分页
@@ -214,11 +217,8 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 #bilingual-bibliography(full: true) <refs>
 
 // 注释（可选，按需启用；位于参考文献之后）
-// #notes[
-//   + 注释内容。
-//
-//   + 注释内容。
-// ]
+// 正文中的 #note[注释内容] 会自动汇总到这里
+#notes()
 
 // 致谢
 #acknowledgement[
