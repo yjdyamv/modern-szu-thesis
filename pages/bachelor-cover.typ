@@ -13,11 +13,11 @@
   stroke-width: 1pt,
   min-title-lines: 2,
   info-inset: (x: 0pt, bottom: 1pt),
-  info-key-width: 72pt,
+  info-key-width: 96pt,
   info-key-font: "黑体",
   info-value-font: "楷体",
   column-gutter: 0pt,
-  row-gutter: 11.5pt,
+  row-gutter: 14.2pt,
   anonymous-info-keys: (
     "grade",
     "student-id",
@@ -75,14 +75,14 @@
   }
 
   // 3.  内置辅助函数
-  let info-key(body, width: 100%, stroke: none) = {
+  let info-key(body, width: auto, stroke: none) = {
     if stroke == none {
       set align(left)
-      grid.cell(rect(width: width, inset: info-inset, stroke: none, text(
+      rect(width: width, inset: info-inset, stroke: none, text(
         font: fonts.at(info-key-font, default: "黑体"),
         size: 字号.三号,
         body,
-      )))
+      ))
     } else {
       set align(left)
       //让stroke和右侧的value连接上，
@@ -116,8 +116,8 @@
     )
   }
 
-  let info-long-value(key, body, width: 100%, colspan: 1) = {
-    grid.cell(colspan: colspan, info-value(
+  let info-long-value(key, body, width: 100%) = {
+    info-value(
       key,
       if anonymous and (key in anonymous-info-keys) {
         "██████████"
@@ -129,7 +129,7 @@
         }
       },
       width: width,
-    ))
+    )
   }
 
   let info-short-value(key, body) = {
@@ -140,18 +140,38 @@
     })
   }
 
-  let title-cells = ()
+  let field-row(key-cell, value-cell) = grid(
+    columns: (auto, 1fr),
+    column-gutter: column-gutter + 8pt,
+    key-cell,
+    value-cell,
+  )
+
+  let title-rows = ()
   for (i, title) in info.title.enumerate() {
     if i == 0 {
-      // 第一行：key + 第一个值
-      title-cells.push(info-key("题目："))
-      title-cells.push(info-long-value("title", title, width: 112%))
+      title-rows.push(field-row(
+        info-key("题目："),
+        info-long-value("title", title),
+      ))
     } else {
-      // 后续行：空单元格 + 值
-      title-cells.push([]) /*占位*/
-      title-cells.push(info-long-value("title", title, width: 112%))
+      // 标题后续行占用左侧信息栏空位，下划线横跨整个信息栏宽度
+      title-rows.push(grid(
+        columns: (1fr,),
+        column-gutter: column-gutter,
+        info-long-value("title", title),
+      ))
     }
   }
+
+  let info-rows = (
+    field-row(info-key("姓名："), info-long-value("author", info.author)),
+    field-row(info-key("专业："), info-long-value("major", info.major)),
+    field-row(info-key("学院（部）："), info-long-value("department", info.department)),
+    field-row(info-key("学号："), info-long-value("student-id", info.student-id)),
+    field-row(info-key("指导教师："), info-long-value("supervisor", info.supervisor.at(0))),
+    field-row(info-key("职称："), info-long-value("supervisor", info.supervisor.at(1))),
+  )
 
   // 4.  正式渲染
 
@@ -164,11 +184,11 @@
   if anonymous {
     v(52pt)
   } else {
-    v(6pt)
+    v(20pt)
     v(22pt)
     // 封面图标
     pad(image("../assets/vi/szu.svg", width: 200pt), left: 0.4cm)
-    v(-5pt)
+    v(-9pt)
   }
 
   // 将中文之间的空格间隙从 0.25 em 调整到 0.5 em
@@ -176,37 +196,20 @@
     size: 字号.小一,
     font: fonts.黑体,
     spacing: 200%,
-  )[本 科 毕 业 论 文 (设计) ]
+  )[本 科 毕 业 论 文（设计）]
 
   if anonymous {
     v(155pt)
   } else {
-    v(67pt)
+    v(77.2pt)
   }
 
-  block(width: 318pt, grid(
-    columns: (info-key-width, 1fr),
-    column-gutter: column-gutter,
-    row-gutter: row-gutter,
-    ..title-cells,
-    info-key("姓名："),
-    info-long-value("author", info.author, width: 112%), info-key("专业："),
-    info-long-value("major", info.major, width: 112%), info-key("学院："),
-    info-long-value("department", info.department, width: 112%),
-    info-key("学号："),
-    info-long-value("student-id", info.student-id, width: 112%),
-    info-key("指导教师："),
-    info-long-value("supervisor", info.supervisor.at(0)), info-key("职称："),
-    info-long-value("supervisor", info.supervisor.at(1), width: 110%),
-    // ..(if info.supervisor-ii != () {(
-    //   info-key("第二导师"),
-    //   info-short-value("supervisor-ii", info.supervisor-ii.at(0)),
-    //   info-key("职　　称"),
-    //   info-short-value("supervisor-ii", info.supervisor-ii.at(1)),
-    // )} else {()}),
-    // info-key("提交日期"),
-    // info-long-value("submit-date", info.submit-date),
-  ))
+  align(left, pad(left: 64pt, block(width: 272pt, align(left, stack(
+    dir: ttb,
+    spacing: row-gutter,
+    ..title-rows,
+    ..info-rows,
+  )))))
 
   // 将提交时间至于页底
   v(1fr)
@@ -216,6 +219,6 @@
     top-edge: "ascender",
     bottom-edge: "descender",
   )
-  info.submit-date
+  pad(bottom: 61pt, info.submit-date)
 }
 

@@ -8,11 +8,11 @@
   fonts: (:),
   doctype: "bachelor",
   // 其他参数
-  depth: 4,
+  depth: 3,
   title: "目　录",
   outlined: false,
   title-above-space: 0pt,
-  title-down-space: 16pt,
+  title-down-space: 4pt,
   title-text-args: auto,
   // 引用页数的字体，这里用于显示 Times New Roman
   reference-font: auto,
@@ -20,13 +20,13 @@
   // 字体与字号
   font: auto,
   size: (字号.小四, 字号.小四, 字号.小四),
-  weight: ("bold", "regular", "regular"),
+  weight: auto,
   // 垂直间距
-  bachelor-above: (1em, 1em, 1em),
-  bachelor-below: (1em, 1em, 1em),
+  bachelor-above: (0.85em, 0.85em, 0.85em),
+  bachelor-below: (0.85em, 0.85em, 0.85em),
   master-above: (20pt - 1em, 20pt - 1em, 20pt - 1em),
   master-below: (20pt - 1em, 20pt - 1em, 20pt - 1em),
-  indent: (0pt, 1em, 1em),
+  indent: (0pt, 2em, 2em),
   // 全都显示点号
   fill: (repeat([.], gap: 0.15em),),
   gap: .3em,
@@ -42,10 +42,16 @@
     title-text-args = (font: fonts.宋体, size: 字号.三号, weight: "bold")
   }
   if doctype == "bachelor" {
-    title-text-args = (font: fonts.宋体, size: 字号.三号, weight: "bold")
+    title-text-args = (font: fonts.宋体, size: 字号.小四, weight: "regular")
     below = bachelor-below
     above = bachelor-above
+    if weight == auto {
+      weight = ("regular", "regular", "regular")
+    }
   } else if doctype == "master" or doctype == "doctor" {
+    if weight == auto {
+      weight = ("bold", "regular", "regular")
+    }
     below = master-below
     above = master-above
     title-text-args = (font: fonts.黑体, size: 字号.三号, weight: "bold")
@@ -58,7 +64,11 @@
   }
   // 字体与字号
   if (font == auto) {
-    font = (fonts.黑体, fonts.宋体)
+    font = if doctype == "bachelor" {
+      (fonts.宋体, fonts.宋体)
+    } else {
+      (fonts.黑体, fonts.宋体)
+    }
   }
 
   // 2.  正式渲染

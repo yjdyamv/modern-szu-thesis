@@ -3,6 +3,7 @@
   appendix-art-numbering, appendix-sci-numbering,
 )
 #import "../utils/text-config.typ": *
+#import "../utils/style.typ": 字体, 字号
 
 // 后记，重置 heading 计数器
 #let appendix(
@@ -11,10 +12,10 @@
   leading: auto,
   majortype: "sci",
   numbering: appendix-sci-numbering,
-  // figure 计数
-  show-figure: i-figured.show-figure.with(numbering: "A-1"),
-  // equation 计数
-  show-equation: i-figured.show-equation.with(numbering: "(A-1)"),
+  // figure 计数（auto: 本科与正文连续编号，研究生使用 A-1）
+  show-figure: auto,
+  // equation 计数（auto: 本科与正文连续编号，研究生使用 (A-1)）
+  show-equation: auto,
   // 重置计数
   reset-counter: true,
   it,
@@ -25,6 +26,24 @@
     numbering = appendix-sci-numbering
   } else {
     panic("This majortype has not yet been supported.")
+  }
+
+  if show-figure == auto {
+    show-figure = if doctype == "bachelor" {
+      i-figured.show-figure.with(level: 0, numbering: "1")
+    } else {
+      i-figured.show-figure.with(numbering: "A-1")
+    }
+  }
+  if show-equation == auto {
+    show-equation = if doctype == "bachelor" {
+      i-figured.show-equation.with(
+        level: 0,
+        numbering: n => text(font: 字体.宋体, size: 字号.五号, "（" + str(n) + "）"),
+      )
+    } else {
+      i-figured.show-equation.with(numbering: "(A-1)")
+    }
   }
 
   set heading(numbering: numbering)

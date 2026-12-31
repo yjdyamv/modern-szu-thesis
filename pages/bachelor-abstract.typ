@@ -1,6 +1,5 @@
 #import "../utils/custom-cuti.typ": *
 #import "../utils/style.typ": 字体, 字号
-#import "../utils/double-underline.typ": double-underline
 #import "../utils/invisible-heading.typ": invisible-heading
 #import "../utils/text-config.typ": *
 
@@ -14,10 +13,9 @@
   // 其他参数
   keywords: (),
   outline-title: "中文摘要",
-  outlined: false,
-  anonymous-info-keys: ("author", "supervisor", "supervisor-ii"),
-  leading: bachelor-leading,
-  spacing: bachelor-spacing,
+  outlined: true,
+  leading: 0.5em,
+  spacing: 0.86em,
   body,
 ) = {
   // 1.  默认参数
@@ -25,10 +23,6 @@
   info = (
     (
       title: ("基于 Typst 的", "深圳大学学位论文"),
-      author: "张三",
-      department: "某学院",
-      major: "某专业",
-      supervisor: ("李四", "教授"),
     )
       + info
   )
@@ -39,58 +33,47 @@
     info.title = info.title.split("\n")
   }
 
-  // 3.  内置辅助函数
-  let info-value(key, body) = {
-    if (not anonymous or (key not in anonymous-info-keys)) {
-      body
-    }
-  }
-
-  // 4.  正式渲染
+  // 3.  正式渲染
   [
     #show: show-cn-fakebold
     #pagebreak(weak: true, to: if twoside { "odd" })
-    #set text(..bachelor-text-set)
-    #set par(leading: leading, spacing: spacing, justify: true)
+    #set text(
+      font: 字体.楷体,
+      size: 字号.五号,
+      top-edge: "ascender",
+      bottom-edge: "descender",
+    )
+    #set par(
+      leading: leading,
+      spacing: spacing,
+      justify: true,
+      first-line-indent: 0pt,
+    )
     #show heading: it => {}
 
     // 标记一个不可见的标题用于目录生成
     #invisible-heading(level: 1, outlined: outlined, outline-title)
 
-    #align(center)[
-      #set text(size: 字号.小二, font: 字体.黑体, weight: "bold")
-      #double-underline[深圳大学本科生毕业论文（设计、作品）中文摘要]
-    ]
+    // 论文中文标题：小二号华文中宋加粗，居中
+    #align(center, text(
+      font: fonts.at("华文中宋", default: fonts.宋体),
+      size: 字号.小二,
+      weight: "bold",
+      info.title.sum(),
+    ))
 
-    #strong[题目：]#info-value("title", (("",) + info.title).sum())
+    #v(5.2pt)
 
-    #strong[院系：]#info-value("department", info.department)
+    // 【摘要】与正文同行，正文五号楷体、无首行缩进；【摘要】为小四号加粗
+    #text(size: 字号.小四, weight: "bold")[【摘要】]#body
 
-    #strong[专业：]#info-value("major", info.major)
+    #parbreak()
 
-    #strong[本科生姓名：]#info-value("author", info.author)
-
-    #strong[指导教师（姓名、职称）：]#info-value(
-      "supervisor",
-      info.supervisor.at(0) + info.supervisor.at(1),
-    ) #(
-      if info.supervisor-ii != () [#h(1em) #info-value(
-          "supervisor-ii",
-          info.supervisor-ii.at(0) + info.supervisor-ii.at(1),
-        )]
+    // 【关键词】为小四号加粗，关键词为五号楷体、分号分隔
+    #text(size: 字号.小四, weight: "bold")[【关键词】]#text(
+      size: 字号.五号,
+      weight: "regular",
+      (("",) + keywords.intersperse("；")).sum(),
     )
-
-    #strong[【摘要：】]
-
-    #[
-      #set par(first-line-indent: (amount: 2em, all: true))
-      #set text(size: 字号.五号)
-      #body
-    ]
-
-    #v(1em)
-
-    #strong[【关键词：】]
-    #text(size: 字号.五号, (("",) + keywords.intersperse("；")).sum())
   ]
 }

@@ -1,6 +1,5 @@
 #import "../utils/custom-cuti.typ": *
 #import "../utils/style.typ": 字体, 字号
-#import "../utils/double-underline.typ": double-underline
 #import "../utils/invisible-heading.typ": invisible-heading
 #import "../utils/text-config.typ": *
 
@@ -13,11 +12,10 @@
   info: (:),
   // 其他参数
   keywords: (),
-  outline-title: "ABSTRACT",
-  outlined: false,
-  anonymous-info-keys: ("author-en", "supervisor-en", "supervisor-ii-en"),
-  leading: bachelor-leading,
-  spacing: bachelor-spacing,
+  outline-title: "英文摘要",
+  outlined: true,
+  leading: 0.5em,
+  spacing: 0.86em,
   body,
 ) = {
   // 1.  默认参数
@@ -25,10 +23,6 @@
   info = (
     (
       title-en: "SZU Thesis Template for Typst",
-      author-en: "Zhang San",
-      department-en: "XX Department",
-      major-en: "XX Major",
-      supervisor-en: "Professor Li Si",
     )
       + info
   )
@@ -38,63 +32,48 @@
   if type(info.title-en) == str {
     info.title-en = info.title-en.split("\n")
   }
+  let title-text = info.title-en.join(" ")
 
-  // 3.  内置辅助函数
-  let info-value(key, body) = {
-    if (not anonymous or (key not in anonymous-info-keys)) {
-      body
-    }
-  }
-
-  // 4.  正式渲染
+  // 3.  正式渲染
   [
     #show: show-cn-fakebold
     #pagebreak(weak: true, to: if twoside { "odd" })
-
-    #set text(..bachelor-text-set)
+    #set text(
+      font: 字体.宋体,
+      size: 字号.五号,
+      top-edge: "ascender",
+      bottom-edge: "descender",
+    )
     #set par(
       leading: leading,
       spacing: spacing,
       justify: true,
-      first-line-indent: 0em,
+      first-line-indent: 0pt,
     )
     #show heading: it => {}
 
     // 标记一个不可见的标题用于目录生成
     #invisible-heading(level: 1, outlined: outlined, outline-title)
 
-    #align(center)[
-      #set text(size: 字号.小二, font: 字体.黑体, weight: "bold")
-      #double-underline[深圳大学本科生毕业论文（设计、作品）英文摘要]
-    ]
+    // 英文标题：小四号 Times New Roman，1.5 倍行距居中
+    #align(center, text(
+      size: 字号.小四,
+      weight: "regular",
+      title-text,
+    ))
 
-    #strong[Thesis:] #info-value("title-en", (("",) + info.title-en).sum())
+    #v(7pt)
 
-    #strong[Department:] #info-value("department-en", info.department-en)
+    // 【Abstract】为小四号加粗，正文五号 Times New Roman、无首行缩进
+    #text(size: 字号.小四, weight: "bold")[【Abstract】]#h(0.25em)#body
 
-    #strong[Specialisation:] #info-value("major-en", info.major-en)
+    #parbreak()
 
-    #strong[Undergraduate:] #info-value("author-en", info.author-en)
-
-    #strong[Mentor:] #info-value("supervisor-en", info.supervisor-en) #(
-      if info.supervisor-ii-en != "" [#h(1em) #info-value(
-          "supervisor-ii-en",
-          info.supervisor-ii-en,
-        )]
+    // 【Key words】为小四号加粗，关键词五号 Times New Roman、分号分隔
+    #text(size: 字号.小四, weight: "bold")[【Key words】]#text(
+      size: 字号.五号,
+      weight: "regular",
+      (("",) + keywords.intersperse("; ")).sum(),
     )
-
-    #strong[【Abstract】:]
-
-    #[
-      #set par(first-line-indent: (amount: 2em, all: true))
-      #set text(size: 字号.五号)
-
-      #body
-    ]
-
-    #v(1em)
-
-    #strong[【Keywords】:]
-    #text(size: 字号.五号, (("",) + keywords.intersperse("; ")).sum())
   ]
 }

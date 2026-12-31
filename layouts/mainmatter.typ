@@ -32,7 +32,7 @@
   heading-above: auto,
   heading-below: auto,
   heading-pagebreak: (true, false),
-  heading-align: (center, auto),
+  heading-align: auto,
   // 页眉
   header-render: auto,
   header-vspace: 0em,
@@ -45,14 +45,14 @@
   //footnote 样式
   bachelor-footnote-size: 字号.小五,
   master-footnote-size: 字号.五号,
-  // caption 样式
-  caption-style: strong,
+  // caption 样式（auto: 本科不加粗，研究生加粗）
+  caption-style: auto,
   bachelor-caption-size: 字号.小五,
   master-caption-size: 字号.五号,
   // figure 计数
   show-figure: i-figured.show-figure.with(numbering: "1-1"),
   // equation 计数
-  show-equation: i-figured.show-equation.with(numbering: "(1-1)"),
+  show-equation: auto,
   ..args,
   it,
 ) = {
@@ -94,6 +94,13 @@
     }
   } else {
     heading-size
+  }
+  if heading-align == auto {
+    heading-align = if doctype == "bachelor" {
+      (left, left, left, left)
+    } else {
+      (center, auto)
+    }
   }
   // 1.2 处理 heading- 开头的其他参数
   let heading-text-args-lists = args
@@ -166,6 +173,16 @@
   set par(spacing: spacing, leading: leading, justify: justify)
   set text(..text-args)
   show raw: set text(font: fonts.等宽)
+  // 本科模板表内文字：小五号宋体
+  show table.cell: it => {
+    if doctype == "bachelor" {
+      set text(font: fonts.宋体, size: 字号.小五)
+      set par(first-line-indent: 0pt)
+      it
+    } else {
+      it
+    }
+  }
   // 3.2 脚注样式
   let footnote-size = if doctype == "bachelor" {
     bachelor-footnote-size
@@ -183,10 +200,30 @@
   } else {
     panic("This doctype has not yet been supported.")
   }
-  show heading: i-figured.reset-counters
+  // 研究生按章重置图表/公式计数器；本科全篇连续编号
+  show heading: it => {
+    if doctype != "bachelor" {
+      i-figured.reset-counters(it, return-orig-heading: false)
+    }
+    it
+  }
   show figure: show-figure
   // 3.4 设置 equation 的编号和假段落首行缩进
-  show math.equation.where(block: true): show-equation
+  let equation-show = if show-equation == auto {
+    if doctype == "bachelor" {
+      i-figured.show-equation.with(
+        level: 0,
+        numbering: n => text(font: fonts.宋体, size: 字号.五号, "（" + str(n) + "）"),
+      )
+    } else if doctype == "master" or doctype == "doctor" {
+      i-figured.show-equation.with(numbering: "(1-1)")
+    } else {
+      panic("This doctype has not yet been supported.")
+    }
+  } else {
+    show-equation
+  }
+  show math.equation.where(block: true): equation-show
   show math.equation.where(block: true): set block(above: 6pt, below: 6pt)
   // 3.5 表格表头置顶 + 不用冒号用空格分割 + 样式
   let caption-size = if doctype == "bachelor" {
@@ -198,24 +235,39 @@
   }
   show figure.where(kind: table): set figure.caption(position: top)
   set figure.caption(separator: separator)
-  show figure.caption: caption-style
+  let caption-style-fn = if caption-style == auto {
+    if doctype == "bachelor" { it => it } else { strong }
+  } else {
+    caption-style
+  }
+  show figure.caption: caption-style-fn
   show figure.caption: set text(
     font: fonts.宋体,
     size: caption-size,
-    weight: "bold",
+    weight: if doctype == "bachelor" { "regular" } else { "bold" },
   )
-  // 图题：段前 6 磅段后 12 磅；表题：段前 12 磅段后 6 磅
-  // 图题/表题间距：图与图题、表题与表之间 6 磅（gap）；
-  // 表题段前 12 磅（上方），图题段后 12 磅（下方）
-  show figure.where(kind: table): set figure(gap: 6pt)
-  show figure.where(kind: table): set block(above: 12pt)
-  show figure.where(kind: image): set figure(gap: 6pt)
-  show figure.where(kind: image): set block(below: 12pt)
+  // 图表题名：与 docx 的“段前段后 0.5 行”核对后的间距
+  let table-caption-gap = if doctype == "bachelor" { 9.5pt } else { 6pt }
+  let table-block-above = if doctype == "bachelor" { 9.1pt } else { 12pt }
+  let table-block-below = if doctype == "bachelor" { 9.5pt } else { auto }
+  let image-caption-gap = if doctype == "bachelor" { 6pt } else { 6pt }
+  let image-block-above = if doctype == "bachelor" { 9.1pt } else { auto }
+  let image-block-below = if doctype == "bachelor" { 9.3pt } else { 12pt }
+  show figure.where(kind: table): set figure(gap: table-caption-gap)
+  show figure.where(kind: table): set block(
+    above: table-block-above,
+    below: table-block-below,
+  )
+  show figure.where(kind: image): set figure(gap: image-caption-gap)
+  show figure.where(kind: image): set block(
+    above: image-block-above,
+    below: image-block-below,
+  )
   // 3.6 优化列表显示
   //     术语列表 terms 不应该缩进
   show terms: set par(first-line-indent: 0pt)
   // 3.7 有序列表样式
-  set enum(full: true, numbering: numbly("{1:1.}", "{2:(1)}", "{3:①}"))
+  set enum(full: true, numbering: numbly("{1:1.}", "{2:（1）}", "{3:①}"))
 
   // 4.  处理标题
   // 4.1 设置标题的 Numbering
@@ -240,10 +292,18 @@
         array-at(pair.at(1), it.level),
       ))),
     )
-    set par(leading: 1em, spacing: 1em)
-    v(array-at(heading-above, it.level))
-    it
-    v(array-at(heading-below, it.level))
+    block(
+      above: array-at(heading-above, it.level),
+      below: array-at(heading-below, it.level),
+      sticky: true,
+      {
+        set par(
+          leading: if doctype == "bachelor" { bachelor-leading } else { 1em },
+          spacing: 1em,
+        )
+        it
+      },
+    )
   }
   // 4.3 标题居中与自动换页
   show heading: it => {

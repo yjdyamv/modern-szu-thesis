@@ -26,6 +26,7 @@
 #import "pages/list-of-tables.typ": list-of-tables
 #import "pages/notation.typ": notation
 #import "pages/acknowledgement.typ": acknowledgement
+#import "pages/notes.typ": notes
 #import "utils/custom-cuti.typ": *
 #import "utils/bilingual-bibliography.typ": bilingual-bibliography
 #import "utils/custom-numbering.typ": (
@@ -281,7 +282,16 @@
     },
     // 致谢页
     acknowledgement: (..args) => {
-      acknowledgement(anonymous: anonymous, twoside: twoside, ..args)
+      acknowledgement(
+        anonymous: anonymous,
+        twoside: twoside,
+        doctype: doctype,
+        ..args,
+      )
+    },
+    // 注释页（可选）
+    notes: (..args) => {
+      notes(doctype: doctype, ..args)
     },
   )
 }

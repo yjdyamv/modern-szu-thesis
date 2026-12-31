@@ -31,15 +31,28 @@
     "STSongti",
   ),
   // 黑体，属于「无衬线字体」，一般可以等同于英文中的 Sans Serif Font
-  // 这一行分别是「Arial（无衬线英文字体）」、「思源黑体（简体）」、「思源黑体」、「黑体（Windows）」、「黑体（MacOS）」
+  // 2026 本科模板中黑体段落内的西文/数字统一使用 Times New Roman
   黑体: (
-    (name: "Arial", covers: "latin-in-cjk"),
+    (name: "Times New Roman", covers: "latin-in-cjk"),
     "SimHei",
     "Source Han Sans SC",
     "Source Han Sans",
     "Noto Sans CJK SC",
     "Heiti SC",
     "STHeiti",
+  ),
+  // 华文中宋（用于本科论文摘要页主标题）
+  // 若系统未安装华文中宋，则回退到宋体/思源宋体
+  华文中宋: (
+    (name: "Times New Roman", covers: "latin-in-cjk"),
+    "STZhongsong",
+    "华文中宋",
+    "SimSun",
+    "Source Han Serif SC",
+    "Source Han Serif",
+    "Noto Serif CJK SC",
+    "Songti SC",
+    "STSongti",
   ),
   // 楷体
   楷体: (

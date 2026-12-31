@@ -2,8 +2,8 @@
 // magic number
 
 // 正文行距、段距
-#let bachelor-spacing = 1em
-#let bachelor-leading = 0.5em
+#let bachelor-spacing = 0.5em
+#let bachelor-leading = 0.25em
 
 #let master-spacing = 23pt - 1em
 #let master-leading = 23pt - 1em
@@ -33,9 +33,9 @@
   bottom-edge: "descender",
 )
 
-// 标题行距、段距
-#let bachelor-heading-above = (0.5em, 0.5em, 0.5em, 0.5em)
-#let bachelor-heading-below = (0.5em, 0.5em, 0.5em, 0.5em)
+// 标题行距、段距（与 WPS 输出的 2026 模板 PDF 实测核对后的等效值）
+#let bachelor-heading-above = (8pt, 8pt, 8pt, 8pt)
+#let bachelor-heading-below = (9.8pt, 9.8pt, 9.8pt, 9.8pt)
 
 #let master-heading-above = (24pt, 24pt, 12pt, 12pt)
 #let master-heading-below = (18pt, 6pt, 6pt, 6pt)

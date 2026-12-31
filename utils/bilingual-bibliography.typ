@@ -4,13 +4,14 @@
 #import "style.typ": 字体, 字号;
 #import "custom-cuti.typ": *;
 #import "text-config.typ": *;
+#import "invisible-heading.typ": invisible-heading;
 
 #let bilingual-bibliography(
   bibliography: none,
   title: "参考文献",
   full: false,
   doctype: "bachelor",
-  style: "gb-7714-2015-numeric",
+  style: auto,
   mapping: (:),
   extra-comma-before-et-al-trans: false,
   // 用于控制多位译者时表现为 `et al. tran`(false) 还是 `et al., tran`(true)
@@ -21,6 +22,15 @@
     bibliography != none,
     message: "请传入带有 source 的 bibliography 函数。",
   )
+
+  // 本科模板使用去除悬挂缩进的 GB/T 7714-2015 顺序编码制样式
+  if style == auto {
+    style = if doctype == "bachelor" {
+      "gb-7714-2015-numeric.csl"
+    } else {
+      "gb-7714-2015-numeric"
+    }
+  }
 
   // Please fill in the remaining mapping table here
   mapping = (
@@ -49,7 +59,7 @@
     }
   }
 
-  show grid.cell.where(x: 1): it => {
+  let map-entry(it) = {
     // 后续的操作是对 string 进行的。
     let ittext = to-string(it)
     // 判断是否为中文文献：去除特定词组后，仍有至少两个连续汉字。
@@ -163,28 +173,25 @@
     }
   }
 
+  show grid.cell.where(x: 1): map-entry
+
   // 渲染内容
   show: show-cn-fakebold
   pagebreak()
   if doctype == "bachelor" {
-    set par(first-line-indent: 0pt)
-    set par(spacing: bachelor-spacing, leading: bachelor-leading)
+    set par(first-line-indent: 0pt, justify: true)
+    // 与 docx 中“文献与注释内容”的段前段后 0.5 行、单倍行距核对后的等效值
+    set par(spacing: 0.96em, leading: 0.54em)
     set text(lang: "zh", font: 字体.楷体, size: 字号.小五)
-    // 测量隐藏标题的占位高度并精确回退，保证目录中可见且不占版面空间
-    let hidden = hide([
-      #heading(
-        level: 1,
-        outlined: true,
-        numbering: none,
-        "参考文献",
-      ) <no-auto-pagebreak>
-    ])
-    context {
-      let h = measure(hidden).height
-      hidden
-      v(-(h + bachelor-spacing))
-    }
-    text(font: 字体.楷体, size: 字号.五号, weight: "bold", "参考文献")
+    [
+      #show heading: it => {}
+      #invisible-heading(level: 1, outlined: true, "参考文献")
+    ]
+    block(
+      above: 0pt,
+      below: 7.5pt,
+      text(font: 字体.楷体, size: 字号.五号, weight: "bold", "参考文献"),
+    )
     bibliography(title: none, full: full, style: style)
   } else if doctype == "master" or doctype == "doctor" {
     show heading.where(level: 1): set block(

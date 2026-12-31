@@ -22,6 +22,7 @@
   list-of-tables,
   notation,
   acknowledgement,
+  notes,
 ) = documentclass(
   // doctype: "bachelor", // "bachelor" | "master" | "doctor", 文档类型，默认为本科生 bachelor
   // degree: "academic",  // "academic" | "professional", 学位类型，默认为学术型 academic
@@ -69,6 +70,9 @@
 // 目录
 #outline-page()
 
+// 正文（摘要及之后均使用阿拉伯数字连续编页）
+#show: mainmatter
+
 // 中文摘要
 #abstract(
   keywords: ("我", "就是", "测试用", "关键词"),
@@ -89,7 +93,6 @@
 // ]
 
 // 正文
-#show: mainmatter
 
 = 导　论
 
@@ -209,6 +212,13 @@ $ F_n = floor(1 / sqrt(5) phi.alt^n) $
 // 中英双语参考文献
 // 默认使用 gb-7714-2015-numeric 样式
 #bilingual-bibliography(full: true) <refs>
+
+// 注释（可选，按需启用；位于参考文献之后）
+// #notes[
+//   ① 注释内容。
+//
+//   ② 注释内容。
+// ]
 
 // 致谢
 #acknowledgement[
