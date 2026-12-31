@@ -1,33 +1,59 @@
-// 各类申请表、报告共用的样式辅助函数
+#import "../utils/style.typ": 字体, 字号
 #import "../utils/custom-cuti.typ": *
-#import "../utils/style.typ": *
 
-// 一级标题：居中加粗；字号可配，字体默认继承当前文本设置。
-// 用法：`#show heading.where(level: 1): form-heading(字号.三号)`
-#let form-heading(size, font: auto) = it => {
-  align(center, text(
-    size: size,
-    ..if font == auto { (:) } else { (font: font) },
-  )[#fakebold(it)])
+// 统一使用 A4 页面，不显示页眉、页脚和页码。
+#let a4-doc(body) = {
+  set page(
+    paper: "a4",
+    margin: 0pt,
+    header: none,
+    footer: none,
+    numbering: none,
+  )
+  body
 }
 
-// 信息表通用规格（毕业申请表、学位申请表共用）
-#let info-table(inset-y: 12pt) = table.with(
-  columns: (auto, auto, 1fr, auto, 0.8fr, auto, 0.6fr, auto, 1fr),
-  align: (center + horizon),
-  stroke: 1pt,
-  inset: (x: 4pt, y: inset-y),
+// 在页面指定坐标放置文字（坐标按 PDF 版面设计）。
+#let place-text(x, y, body, font: 字体.宋体, size: 字号.小四) = place(
+  top + left,
+  dx: x,
+  dy: y,
+  text(font: font, size: size, top-edge: "ascender", bottom-edge: "descender", body),
 )
 
-// 竖排文字：首行空行，随后每字一行（行尾一个空格，字间空一行）。
-// 注意：行首空格在字符串内容中会触发额外的行距，故空格置于行尾。
-#let vtext(s) = (
-  s.clusters().map(c => c + " ").join(linebreak() + " " + linebreak())
+// 在页面指定高度水平居中放置标题。
+#let place-center(y, body, font: 字体.宋体, size: 字号.小四) = place(
+  top + left,
+  dx: 0pt,
+  dy: y,
+  block(width: 100%, align(center, text(font: font, size: size, top-edge: "ascender", bottom-edge: "descender", body))),
 )
 
-// 交错竖排：将 "你好世界" 变为第一行 "世你"、第二行 "界好"
-#let split-vertical(x) = {
-  let chars = x.clusters()
+// 表格单元格。
+#let form-cell(
+  body,
+  colspan: 1,
+  rowspan: 1,
+  align: center + horizon,
+  inset: 0pt,
+) = grid.cell(
+  colspan: colspan,
+  rowspan: rowspan,
+  align: align,
+  inset: inset,
+  body,
+)
+
+// 单列竖排文字，字间距由 step 控制。
+#let vertical-text(s, size: 字号.小四, step: 31.2pt) = {
+  set text(size: size)
+  set par(leading: step - 10.3pt, spacing: 0pt, justify: false)
+  s.clusters().join(linebreak())
+}
+
+// 双列竖排：把字符串均分为两列，按从右列到左列的顺序排列。
+#let split-vertical(s) = {
+  let chars = s.clusters()
   let half = int(chars.len() / 2)
   chars
     .slice(half)

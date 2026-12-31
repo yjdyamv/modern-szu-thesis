@@ -1,34 +1,42 @@
-#import "form-style.typ": form-heading
-#import "../utils/style.typ": 字号
+#import "form-style.typ": a4-doc, place-text, place-center
+#import "../utils/style.typ": 字体, 字号
 
-#set text(
-  font: ("SimSun", "Noto Serif CJK SC", "Source Han Serif SC"),
-  size: 字号.四号,
-)
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 2em,
-)
-#show heading.where(level: 1): form-heading(字号.一号)
+#show: a4-doc
 
-// 画下划线，长度为 n 个全角空格
-#let uline(n) = underline(n * "\u{3000}" + sym.zws, stroke: 1pt + black)
+#set text(font: 字体.宋体, size: 字号.四号, top-edge: "ascender", bottom-edge: "descender")
+#set par(leading: 0pt, spacing: 0pt)
 
-#v(字号.四号 * 4)
+// 标题
+#place-center(144.7pt, [延期毕业申请], font: 字体.宋体, size: 字号.一号)
 
-= 延期毕业申请
+// 正文第一行
+#place-text(223pt, 232.4pt, [学院])
+#place-text(447pt, 232.4pt, [专业学生])
+#place(line(start: (125pt, 246.6pt), end: (216pt, 246.6pt), stroke: 0.72pt))
+#place(line(start: (260.2pt, 246.6pt), end: (439.2pt, 246.6pt), stroke: 0.72pt))
 
-#v(字号.四号 * 2)
+// 正文第二行
+#place-text(96pt, 272.4pt, [（学号：])
+#place-text(244pt, 272.4pt, [），因])
+#place(line(start: (153pt, 286.5pt), end: (237pt, 286.5pt), stroke: 0.72pt))
+#place(line(start: (286pt, 286.5pt), end: (505.3pt, 286.5pt), stroke: 0.72pt))
 
-#uline(6) 学院 #uline(16) 专业学生（学号：#uline(6) ），因 #uline(20) 原因申请延期毕业#uline(1)年
+// 正文第三行
+#place-text(90pt, 312.3pt, [原因申请延期])
+#place-text(216pt, 312.3pt, [年毕业。])
+#place(line(start: (180.9pt, 326.5pt), end: (209pt, 326.5pt), stroke: 0.72pt))
 
-#v(字号.四号 * 2)
+// 申请人签名及日期
+#place-text(342pt, 372.2pt, [申请人：])
+#place-text(384pt, 403.4pt, [年])
+#place-text(412pt, 403.4pt, [月])
+#place-text(440pt, 403.4pt, [日])
 
-#align(right)[申请人： #h(3cm) #h(2em)]
-#align(right)[年 #h(1em) 月 #h(1em) 日 #h(1em) #h(2em)]
+// 学院意见及日期
+#place-text(342pt, 528.2pt, [学院意见（盖章）：])
+#place-text(384pt, 559.4pt, [年])
+#place-text(412pt, 559.4pt, [月])
+#place-text(440pt, 559.4pt, [日])
 
-#v(字号.小四 * 3)
-
-#align(right)[学院意见（盖章）： #h(1em) #h(2em)]
-#align(right)[年 #h(1em) 月 #h(1em) 日 #h(1em) #h(2em)]
+// 底部说明
+#place-text(90pt, 653pt, [注：此表适用于已向学校提出毕业申请的学生。])
