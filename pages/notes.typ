@@ -4,6 +4,15 @@
 #import "../utils/style.typ": 字体, 字号
 #import "../utils/text-config.typ": bachelor-leading
 
+#let render-note-enum(it) = {
+  let out = none
+  for (i, item) in it.children.enumerate() {
+    let row = [#numbering("①", i + 1) #item.body]
+    out = if out == none { row } else { out + parbreak() + row }
+  }
+  out
+}
+
 #let notes(
   // documentclass 传入参数
   doctype: "bachelor",
@@ -23,7 +32,7 @@
         below: 8.8pt,
         text(font: 字体.楷体, size: 字号.五号, weight: "bold", title),
       )
-      // 内容：小五号楷体顶格
+      // 内容：小五号楷体顶格；支持有序列表，自动编号为 ①②③…
       #set par(
         leading: 0.54em,
         spacing: 0.96em,
@@ -36,6 +45,7 @@
         top-edge: "ascender",
         bottom-edge: "descender",
       )
+      #show enum: render-note-enum
       #body
     ]
   } else {
@@ -43,6 +53,7 @@
     [
       #set par(first-line-indent: 0pt, justify: true)
       #set text(font: 字体.楷体, size: 字号.小五)
+      #show enum: render-note-enum
       #body
     ]
   }
