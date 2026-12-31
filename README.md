@@ -56,7 +56,7 @@ ps:你深的本科生和研究生论文在主体顺序上有所不同，故分�
 
 ## 第三方包与模板
 
-本模板依赖 [i-figured](https://typst.app/universe/package/i-figured)、[hydra](https://typst.app/universe/package/hydra)、[numbly](https://typst.app/universe/package/numbly)、[cuti](https://typst.app/universe/package/cuti)、[tablex](https://typst.app/universe/package/tablex)、[pinit](https://typst.app/universe/package/pinit) 等包，使用时会自动下载。更多第三方包和模板可以查看 [Typst Universe](https://typst.app/universe)。
+本模板依赖 [i-figured](https://typst.app/universe/package/i-figured)、[hydra](https://typst.app/universe/package/hydra)、[numbly](https://typst.app/universe/package/numbly)、[cuti](https://typst.app/universe/package/cuti) 等包，使用时会自动下载。更多第三方包和模板可以查看 [Typst Universe](https://typst.app/universe)。
 
 ## 致谢
 

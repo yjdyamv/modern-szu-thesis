@@ -39,6 +39,7 @@
 )
 #import "@preview/i-figured:0.2.4": show-equation, show-figure
 #import "utils/style.typ": 字体, 字号
+#import "utils/three-line-table.typ": three-line-table
 
 #let indent = h(2em)
 

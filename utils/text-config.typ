@@ -53,3 +53,22 @@
 
 #let master-heading-above = (24pt, 28.6pt, 16.3pt, 15.9pt)
 #let master-heading-below = (18pt, 15.3pt, 15.3pt, 15.9pt)
+
+
+// 去掉内容首尾的空白节点（例如模板中换行产生的首尾空格）
+#let trim-inline-space(body) = {
+  if body.has("children") {
+    let cs = body.children
+    let start = 0
+    let end = cs.len()
+    while start < end and repr(cs.at(start)) == "[ ]" {
+      start += 1
+    }
+    while end > start and repr(cs.at(end - 1)) == "[ ]" {
+      end -= 1
+    }
+    cs.slice(start, end).join()
+  } else {
+    body
+  }
+}

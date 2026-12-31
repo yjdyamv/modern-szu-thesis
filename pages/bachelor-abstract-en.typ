@@ -65,12 +65,13 @@
     #v(7pt)
 
     // 【Abstract】为小四号加粗，正文五号 Times New Roman、无首行缩进
-    #text(size: 字号.小四, weight: "bold")[【Abstract】]#h(0.25em)#body
+    // 中文括号用伪粗体，英文保留 Times New Roman 的真粗体
+    #fakebold(text(size: 字号.小四)[\u{200B}【])#text(size: 字号.小四, weight: "bold")[Abstract]#fakebold(text(size: 字号.小四)[】])#h(0.5em)#trim-inline-space(body)
 
     #parbreak()
 
     // 【Key words】为小四号加粗，关键词五号 Times New Roman、分号分隔
-    #text(size: 字号.小四, weight: "bold")[【Key words】]#text(
+    #fakebold(text(size: 字号.小四)[\u{200B}【])#text(size: 字号.小四, weight: "bold")[Key words]#fakebold(text(size: 字号.小四)[】])#text(
       size: 字号.五号,
       weight: "regular",
       (("",) + keywords.intersperse("; ")).sum(),

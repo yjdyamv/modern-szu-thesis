@@ -24,14 +24,16 @@
   }
 
   // 3.  基本的样式设置
-  set text(fallback: fallback, lang: lang, cjk-latin-spacing: none)
+  set text(fallback: fallback, lang: lang, region: "cn", cjk-latin-spacing: none, overhang: false)
   set page(margin: margin)
 
   // 4.  PDF 元信息
   set document(title: (("",) + info.title).sum(), author: info.author)
 
-  // 保持中文全角标点宽度，避免 Typst 默认标点挤压导致每行可容纳更多文字
-  show regex("[，。：；？！、（《〈【〔〖［「『｛）》〉】〕〗］」』｝]"): it => box(width: 1em, it)
+  // 全角标点固定为 1em，避免 Typst 在两端对齐或行首/行尾时挤压标点。
+  // 前置词连接符（U+2060）保留行首禁则，防止盒化后的标点被排到行首；
+  // 盒内左对齐，避免居中文本中盒内标点产生额外位移。
+  show regex("[，。．：；？！、】）》」』〕〉〗］｝]"): it => [\u{2060}#box(width: 1em, align(left, it))]
 
   it
 }

@@ -65,12 +65,13 @@
     #v(5.2pt)
 
     // 【摘要】与正文同行，正文五号楷体、无首行缩进；【摘要】为小四号加粗
-    #text(size: 字号.小四, weight: "bold")[【摘要】]#body
+    // 前置零宽空格，防止行首的「【」被 Typst 按行首标点压缩左移
+    #fakebold(text(size: 字号.小四)[\u{200B}【摘要】])#trim-inline-space(body)
 
     #parbreak()
 
     // 【关键词】为小四号加粗，关键词为五号楷体、分号分隔
-    #text(size: 字号.小四, weight: "bold")[【关键词】]#text(
+    #fakebold(text(size: 字号.小四)[\u{200B}【关键词】])#text(
       size: 字号.五号,
       weight: "regular",
       (("",) + keywords.intersperse("；")).sum(),
