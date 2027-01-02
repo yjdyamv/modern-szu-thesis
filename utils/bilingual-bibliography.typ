@@ -5,6 +5,7 @@
 #import "custom-cuti.typ": *;
 #import "text-config.typ": *;
 #import "invisible-heading.typ": invisible-heading;
+#import "auto-pagebreak.typ": auto-pagebreak;
 
 #let bilingual-bibliography(
   bibliography: none,
@@ -177,7 +178,7 @@
 
   // 渲染内容
   show: show-cn-fakebold
-  pagebreak()
+  auto-pagebreak("bilingual-bibliography")
   if doctype == "bachelor" {
     set par(first-line-indent: 0pt, justify: true)
     // 与 docx 中“文献与注释内容”的段前段后 0.5 行、单倍行距核对后的等效值
