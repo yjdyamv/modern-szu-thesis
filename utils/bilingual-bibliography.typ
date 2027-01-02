@@ -189,7 +189,7 @@
       #invisible-heading(level: 1, outlined: true, "参考文献")
     ]
     block(
-      above: 0pt,
+      above: 8.3pt,
       below: 7.5pt,
       text(font: 字体.楷体, size: 字号.五号, weight: "bold", "参考文献"),
     )
